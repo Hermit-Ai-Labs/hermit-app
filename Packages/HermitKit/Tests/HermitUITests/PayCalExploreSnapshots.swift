@@ -53,7 +53,7 @@ final class PayCalExploreSnapshots: XCTestCase {
     }
 
     func testPagesPayments() throws {
-        try pages("payments", ["schedule", "payees", "transfer", "apis"]) { PaymentsPage() }
+        try pages("payments", ["schedule", "payees", "transfer"]) { PaymentsPage() }
     }
 
     func testPagesCalendar() throws {

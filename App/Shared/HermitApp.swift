@@ -44,15 +44,23 @@ struct HermitApp: App {
     }
 
     var body: some Scene {
+        #if os(macOS)
+        // One main window. As a `Window` scene it is listed in the Window menu, so it can be opened again after it is
+        // closed (App Review, guideline 4), and clicking the Dock icon brings it back too.
+        Window("Hermit", id: HermitCommands.mainWindowID) {
+            rootView
+                .preferredColorScheme(.light)
+        }
+        .commands { HermitCommands() }
+        .defaultSize(width: 1320, height: 822)
+        .windowResizability(.contentMinSize)
+        .windowToolbarStyle(.unified(showsTitle: false))
+        #else
         WindowGroup {
             rootView
                 .preferredColorScheme(.light)
         }
         .commands { HermitCommands() }
-        #if os(macOS)
-        .defaultSize(width: 1320, height: 822)
-        .windowResizability(.contentMinSize)
-        .windowToolbarStyle(.unified(showsTitle: false))
         #endif
     }
 }

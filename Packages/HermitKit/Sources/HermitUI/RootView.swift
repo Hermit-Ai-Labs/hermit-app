@@ -159,10 +159,20 @@ struct RouteDetail: View {
 
 public struct HermitCommands: Commands {
     @FocusedValue(\.hermitModel) private var model
+    #if os(macOS)
+    @Environment(\.openWindow) private var openWindow
+    #endif
+    /// The Mac app's main window scene.
+    public static let mainWindowID = "main"
     public init() {}
     public var body: some Commands {
         CommandGroup(replacing: .newItem) {
+            #if os(macOS)
+            // With the window closed there is no focused model: open the window again instead.
+            Button("New Chat") { if let model { model.newChat() } else { openWindow(id: Self.mainWindowID) } }.keyboardShortcut("n")
+            #else
             Button("New Chat") { model?.newChat() }.keyboardShortcut("n").disabled(model == nil)
+            #endif
         }
         CommandMenu("Chat") {
             Button("Focus Chat Box") { model?.focusTick += 1; if model?.route != .home && model?.route != .automations && model?.route != .projects { model?.route = .home } }

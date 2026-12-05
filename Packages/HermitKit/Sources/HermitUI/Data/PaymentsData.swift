@@ -79,16 +79,12 @@ struct PayCatalogItem: Identifiable, Hashable {
 enum PaymentsData {
     /// Paid APIs Hermit will be able to buy with USDC (x402). Listed with their public prices; buying is not live yet.
     static let apiCatalog: [PayCatalogItem] = [
-        .init(name: "GPT-5", by: "OpenAI", price: "$20 credits", cat: "AI"),
-        .init(name: "Sonar", by: "Perplexity", price: "$0.005 / call", cat: "Search"),
-        .init(name: "Flux", by: "Black Forest Labs", price: "$0.03 / image", cat: "AI"),
-        .init(name: "Voice", by: "ElevenLabs", price: "$5 / month", cat: "AI"),
         .init(name: "Scrape", by: "Firecrawl", price: "$0.001 / page", cat: "Data"),
         .init(name: "Token data", by: "Birdeye", price: "$49 / month", cat: "Crypto"),
         .init(name: "Smart money", by: "Nansen", price: "$0.02 / call", cat: "Crypto"),
         .init(name: "SQL", by: "Dune", price: "$0.01 / query", cat: "Crypto"),
     ]
-    static let apiCategories = ["All", "AI", "Search", "Data", "Crypto"]
+    static let apiCategories = ["All", "Data", "Crypto"]
 
     /// What Payments can send. The network follows the address and the token (see `payChain`).
     static let tokens = ["USDC", "USDT", "ETH", "SOL"]

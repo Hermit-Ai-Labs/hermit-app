@@ -39,7 +39,7 @@ struct PaymentsPage: View {
         .task { try? await Task.sleep(for: .seconds(1.2)); if DebugLaunch.take("new-payment") { newPayment = true } }
         #endif
         .onAppear {
-            if let r = model.tabRequest, let v = PayTab(rawValue: r) { tab = v; model.tabRequest = nil }
+            if let r = model.tabRequest, let v = PayTab(rawValue: r), tabs.contains(where: { $0.0 == v }) { tab = v; model.tabRequest = nil }
         }
     }
 }

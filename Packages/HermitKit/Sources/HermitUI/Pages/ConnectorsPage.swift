@@ -231,10 +231,7 @@ enum ConnectorSeed {
         SkillItem(name: "Research analyst", desc: "Writes token reports", symbol: "doc.text.magnifyingglass"),
     ]
     static let apis: [APIOffer] = [
-        APIOffer(name: "GPT-5", by: "OpenAI", price: "$20 credits"),
-        APIOffer(name: "Sonar", by: "Perplexity", price: "$0.005 a call"),
         APIOffer(name: "Birdeye Pro", by: "Birdeye", price: "$49 a month"),
-        APIOffer(name: "Flux", by: "Black Forest Labs", price: "$0.03 an image"),
         APIOffer(name: "Firecrawl", by: "Firecrawl", price: "$0.002 a page"),
         APIOffer(name: "Query API", by: "Dune", price: "$0.01 a query"),
         APIOffer(name: "Smart money", by: "Nansen", price: "$0.02 a call"),

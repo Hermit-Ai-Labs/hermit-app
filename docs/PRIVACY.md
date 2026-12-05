@@ -7,7 +7,7 @@ _Last updated December 5, 2026_
 ## What stays on your device
 
 - The name you give Hermit, your chats, your memory notes and the files you add.
-- The AI model. Once downloaded, it runs on your device and answers without the internet.
+- The AI model. Once downloaded, it runs on your device and answers without the internet. Hermit does not send your messages, files or wallet data to any third-party AI service.
 - Wallet keys. They are created on your device, sealed with the device's security chip and unlocked with Face ID, Touch ID or your passcode. Hermit can't see or recover them.
 - Calendar events, only if you allow calendar access. Hermit reads them on your device.
 - Contacts, automations, spending limits, settings and saved balances you see while offline.

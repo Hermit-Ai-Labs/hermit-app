@@ -103,8 +103,8 @@ enum ToolsV3 {
     static let pages: [String] = ["home", "wallets", "trade", "earn", "payments", "explore", "calendar", "projects", "automations", "files",
                                   "connectors", "settings"]
     static let tabs: [String: [String]] = ["trade": ["markets", "positions"], "earn": ["save", "positions", "explore"],
-                                           "payments": ["schedule", "payees", "transfer", "apis"],
-                                           "settings": ["profile", "safety", "memory", "models", "cloud"]]
+                                           "payments": ["schedule", "payees", "transfer"],
+                                           "settings": ["profile", "safety", "memory", "models"]]
     /// A page or tab asked for with one of these words is refused outright, whatever else it says.
     static let secretWords: [String] = ["phrase", "recovery", "seed", "secret", "private", "key", "backup", "export", "reveal", "security"]
 
