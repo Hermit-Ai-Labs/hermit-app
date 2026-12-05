@@ -131,6 +131,7 @@ The app uses swift-secp256k1, CryptoSwift, mlx-swift, mlx-swift-lm and swift-tra
 
 - Ryan Chi: [X](https://x.com/MrRyanChi), [LinkedIn](https://www.linkedin.com/in/mrryanchi/), [ryanchi.com](https://www.ryanchi.com/)
 - Daksh Joshi: [X](https://x.com/dakshbigshit), [LinkedIn](https://www.linkedin.com/in/joshidaksh/)
+- Rahul Singh: [X](https://x.com/r4hu1k), [LinkedIn](https://www.linkedin.com/in/rahulsinghhh2312/), [Instagram](https://www.instagram.com/fwmu/), [r4hu1.xyz](https://r4hu1.xyz/)
 
 Investors: [company.md](company.md) is Hermit in one file, written for your AI to read.
 
