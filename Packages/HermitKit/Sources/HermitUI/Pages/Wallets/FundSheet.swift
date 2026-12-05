@@ -39,12 +39,9 @@ struct FundSheet: View {
     @State private var stage: Stage
     @MainActor init(goal: FundGoal) {
         self.goal = goal
-        // Decided before the sheet appears: a plain top-up opens straight on Receive, a deep link on From any chain.
+        // Decided before the sheet appears: a plain top-up opens straight on Receive.
         // Switching after presentation made the macOS sheet resize mid-animation and draw its content clipped.
-        let start: Stage = Self.startAnyChain ? .anyChain : goal == .wallet ? .receive : .source
-        _stage = State(initialValue: start)
-        _anyBack = State(initialValue: Self.startAnyChain ? .receive : .source)
-        if Self.startAnyChain { Self.startAnyChain = false }
+        _stage = State(initialValue: goal == .wallet ? .receive : .source)
     }
     @State private var source: Holding?
     @State private var amount = ""
@@ -65,11 +62,8 @@ struct FundSheet: View {
     private var vm: WalletsViewModel { .shared }
     private var hl: HyperliquidStore { .shared }
 
-    enum Stage { case source, amount, receive, anyChain }
-    /// Set just before opening: start on "From any chain" (deep link `wallets/fund-any`).
-    @MainActor static var startAnyChain = false
-    @State private var anyBack: Stage = .source
-    enum Family: String, CaseIterable { case evm = "EVM networks", solana = "Solana", near = "NEAR" }
+    enum Stage { case source, amount, receive }
+    enum Family: String, CaseIterable { case evm = "EVM networks", solana = "Solana" }
 
     private var wallet: WalletAccount? { vm.wallets.first }
     /// Balances worth moving, biggest first; the goal's own token on its own chain is left out (it's already there).
@@ -106,7 +100,6 @@ struct FundSheet: View {
             case .source: sourceView
             case .amount: amountView
             case .receive: receiveView
-            case .anyChain: AnyChainFundView(goal: goal, onBack: { withAnimation(.smooth) { stage = anyBack } })
             }
         }
         .animation(.smooth(duration: 0.25), value: stage)
@@ -150,7 +143,6 @@ struct FundSheet: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(PressStyle())
-            anyChainRow(back: .source)
         }
         .task { await loadUnfinished() }
     }
@@ -202,25 +194,6 @@ struct FundSheet: View {
                                                               route: "Hyperliquid's bridge", walletID: w.id))
             Task { try? await Task.sleep(for: .seconds(4)); await vm.refresh(); await hl.refresh() }
         }
-    }
-
-    /// BTC, Tron USDT, TON… anything NEAR Intents takes: a one-time deposit address that pays out here.
-    private func anyChainRow(back: Stage) -> some View {
-        Button { anyBack = back; withAnimation(.smooth) { stage = .anyChain } } label: {
-            HStack(spacing: 12) {
-                LogoMark("near", size: 38)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("From any chain, via NEAR Intents").font(.system(size: 14, weight: .medium))
-                    Text("BTC, ETH, SOL, USDT on Tron and 200 more").font(.system(size: 12.5)).foregroundStyle(Theme.muted)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.faint)
-            }
-            .padding(12).background(Theme.subtle, in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.border))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(PressStyle())
     }
 
     private var goalLine: String {
@@ -396,8 +369,8 @@ struct FundSheet: View {
     // MARK: 3. Receive
 
     private var receiveView: some View {
-        let evm = wallet?.record.evmAddress ?? "", sol = wallet?.record.solanaAddress ?? "", near = wallet?.record.nearAccount ?? ""
-        let addr = family == .evm ? evm : family == .solana ? sol : near
+        let evm = wallet?.record.evmAddress ?? "", sol = wallet?.record.solanaAddress ?? ""
+        let addr = family == .evm ? evm : sol
         return SheetChrome(title: goal == .wallet ? "Add funds" : "Add money to your wallet",
                            subtitle: arrival == nil ? "Send crypto to this address" : "Deposit received",
                            onBack: goal == .wallet || sources.isEmpty ? nil : { withAnimation(.smooth) { stage = .source } }) {
@@ -411,17 +384,9 @@ struct FundSheet: View {
                     .frame(width: 190, height: 190)
                     .padding(14).background(.white, in: RoundedRectangle(cornerRadius: 18))
                     .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Theme.border))
-                    .overlay { LogoMark(family == .evm ? "ethereum" : family == .solana ? "solana" : "near", size: 36).padding(3).background(.white, in: Circle()) }
+                    .overlay { LogoMark(family == .evm ? "ethereum" : "solana", size: 36).padding(3).background(.white, in: Circle()) }
                     .id(addr).transition(.opacity)
                     .opacity(addr.isEmpty ? 0.15 : 1)
-                if addr.isEmpty {
-                    Text("This wallet has no NEAR account yet. Add it in Wallets (one \(Device.bio)).").font(.system(size: 12.5)).foregroundStyle(Theme.muted)
-                        .multilineTextAlignment(.center)
-                }
-                if family == .near && !addr.isEmpty {
-                    Text("Your NEAR account. It becomes active with its first NEAR (about 0.01 is enough).").font(.system(size: 12)).foregroundStyle(Theme.muted)
-                        .multilineTextAlignment(.center)
-                }
                 if family == .evm {
                     ChainStack(chains: Chain.evmMainnets.filter { $0.id != "robinhood" }, size: 18)
                     Text("Same address on Ethereum, Base, Arbitrum, BNB, Polygon and Monad").font(.system(size: 12)).foregroundStyle(Theme.muted)
@@ -441,7 +406,6 @@ struct FundSheet: View {
             .frame(maxWidth: .infinity)
             DepositWaitingRow(network: family == .evm ? "Base, Arbitrum and every EVM network" : family.rawValue)
                 .padding(.vertical, 4)
-            anyChainRow(back: .receive)
             NoteBox(symbol: "lightbulb", text: tip)
             DisclosureGroup("From an exchange, step by step") {
                 VStack(alignment: .leading, spacing: 6) {
@@ -473,7 +437,7 @@ struct FundSheet: View {
     private var binanceSteps: [String] {
         ["In your exchange app, open Withdraw (or Send).", "Choose USDC (or the coin you have).",
          family == .evm ? "Network: Arbitrum One or Base. Paste the address above."
-            : family == .solana ? "Network: Solana. Paste the Solana address above." : "Network: NEAR. Paste the NEAR account above (no memo needed).",
+            : "Network: Solana. Paste the Solana address above.",
          "Withdraw, then come back here. It usually lands in 1–3 minutes."]
     }
 

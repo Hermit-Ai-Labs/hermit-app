@@ -209,12 +209,11 @@ enum ToolsV3 {
         case none
     }
 
-    /// The address family: EVM (a 0x address or an ENS name), Solana or NEAR. nil for anything else.
+    /// The address family: EVM (a 0x address or an ENS name) or Solana. nil for anything else.
     static func family(of address: String) -> ChainKind? {
         switch PayAddress.kind(address) {
         case .evm, .ens: return .evm
         case .solana: return .solana
-        case .near: return .near
         case .none, .invalid: return nil
         }
     }
@@ -791,7 +790,7 @@ enum ToolsV3 {
         case ok(ScheduledPayment, network: Chain, shown: String)
     }
 
-    /// "0x5290… 9EE7" for a long address; a short one (alice.near) as it is.
+    /// "0x5290… 9EE7" for a long address; a short one as it is.
     static func shortPayee(_ a: String) -> String { a.count > 14 ? "\(a.prefix(6))… \(a.suffix(4))" : a }
 
     /// The networks a payment of `symbol` to an address of this family can go out on, the wallet's default first
@@ -1012,13 +1011,13 @@ enum ToolsV3 {
         symbol == chain.nativeSymbol && chain.kind != .evm ? symbol : "\(symbol) on \(chain.name)"
     }
 
-    /// The total across the wallet, Solana tokens, Aave, staked NEAR and Hyperliquid. Each place is rounded to the cent
+    /// The total across the wallet, Solana tokens, Aave and Hyperliquid. Each place is rounded to the cent
     /// and the total is their sum, so the two always agree; places worth nothing are left out. The three biggest single
     /// holdings follow.
     static func portfolio(wallet: String, parts: [Part], unreachable: [String], note: String? = nil) -> [String: Any] {
         var byPlace: [[String: Any]] = []
         var total = 0.0
-        for place in ["Wallet", "Spot tokens", "Aave", "NEAR staking", "Hyperliquid"] {
+        for place in ["Wallet", "Spot tokens", "Aave", "Hyperliquid"] {
             let sum = r2(parts.filter { $0.place == place }.reduce(0) { $0 + $1.usd })
             if sum >= 0.01 { byPlace.append(["place": place, "usd": sum]); total += sum }
         }

@@ -79,21 +79,21 @@ final class ToolsV3Tests: XCTestCase {
     // MARK: get_address
 
     func testOwnAddresses() {
-        let own: [(kind: ChainKind, address: String)] = [(kind: .evm, address: alice), (kind: .solana, address: solAddress), (kind: .near, address: "alice.near")]
+        let own: [(kind: ChainKind, address: String)] = [(kind: .evm, address: alice), (kind: .solana, address: solAddress)]
         let all = ToolsV3.ownAddresses(own, wallet: "Main", only: nil)
         XCTAssertEqual(keys(all), ["addresses", "note"])
         let rows = all["addresses"] as? [[String: Any]] ?? []
-        XCTAssertEqual(rows.count, 3)
+        XCTAssertEqual(rows.count, 2)
         XCTAssertEqual(keys(rows[0]), ["address", "family", "networks", "wallet"])
-        XCTAssertEqual(rows.map { $0["family"] as? String }, ["evm", "solana", "near"])
+        XCTAssertEqual(rows.map { $0["family"] as? String }, ["evm", "solana"])
         XCTAssertEqual(Array((rows[0]["networks"] as? [String] ?? []).prefix(6)), ["ethereum", "base", "arbitrum", "bnb", "polygon", "monad"])
         XCTAssertEqual(rows[1]["networks"] as? [String], ["solana"])
         XCTAssertEqual(all["note"] as? String, "Only send tokens on these networks to these addresses. The QR code is in Add funds.")
         // One chain: only that family.
         let one = ToolsV3.ownAddresses(own, wallet: "Main", only: .solana)
         XCTAssertEqual((one["addresses"] as? [[String: Any]])?.count, 1)
-        // A wallet with no NEAR account, asked for NEAR: an error, not an empty list.
-        XCTAssertNotNil(ToolsV3.ownAddresses(Array(own.prefix(2)), wallet: "Main", only: .near)["error"])
+        // A wallet with no Solana address, asked for Solana: an error, not an empty list.
+        XCTAssertNotNil(ToolsV3.ownAddresses(Array(own.prefix(1)), wallet: "Main", only: .solana)["error"])
     }
 
     func testContactLookup() {
@@ -135,7 +135,6 @@ final class ToolsV3Tests: XCTestCase {
     func testContactPlan() {
         XCTAssertEqual(ToolsV3.contactPlan(name: " Alice ", address: alice, network: nil, payees: []), .ok(name: "Alice", address: alice, kind: .evm))
         XCTAssertEqual(ToolsV3.contactPlan(name: "Alice", address: alice, network: "base", payees: []), .ok(name: "Alice", address: alice, kind: .evm))
-        XCTAssertEqual(ToolsV3.contactPlan(name: "Mom", address: "Mom.near", network: nil, payees: []), .ok(name: "Mom", address: "mom.near", kind: .near))
         XCTAssertEqual(ToolsV3.contactPlan(name: "Alice", address: "0x1234", network: nil, payees: []), .error("That doesn't look like a valid address."))
         XCTAssertEqual(ToolsV3.contactPlan(name: "Alice", address: "not an address", network: nil, payees: []), .error("That doesn't look like a valid address."))
         XCTAssertEqual(ToolsV3.contactPlan(name: "Alice", address: alice, network: "solana", payees: []),
@@ -701,11 +700,11 @@ final class ToolsV3Tests: XCTestCase {
 
         // Who: unknown, or more than one.
         if case .payeeNotFound(let name) = plan("Bob") { XCTAssertEqual(name, "Bob") } else { XCTFail("Bob isn't saved") }
-        // Only what ToolGuard checks as an address is paid as one. A NEAR account the guard reads as a name ("bob.tg") is
+        // Only what ToolGuard checks as an address is paid as one. A name the guard doesn't read as an address ("bob.tg") is
         // looked up among the contacts, never scheduled as an address the user didn't type.
         XCTAssertFalse(ToolGuard.namesAddress("bob.tg"))
-        if case .payeeNotFound(let name) = plan("bob.tg", symbol: "NEAR") { XCTAssertEqual(name, "bob.tg") } else { XCTFail("bob.tg is not a saved name") }
-        XCTAssertTrue(ToolGuard.namesAddress("Bob.NEAR"))
+        if case .payeeNotFound(let name) = plan("bob.tg", symbol: "SOL") { XCTAssertEqual(name, "bob.tg") } else { XCTFail("bob.tg is not a saved name") }
+        XCTAssertTrue(ToolGuard.namesAddress("Bob.ETH"))
         let two = [Payee(name: "Alice Smith", addr: alice), Payee(name: "Alice Chen", addr: other)]
         if case .chooseContact(let name, let labels) = plan("Alice", payees: two) {
             XCTAssertEqual(name, "Alice")
@@ -773,7 +772,7 @@ final class ToolsV3Tests: XCTestCase {
         XCTAssertEqual(ToolsV3.activityStatus("Delivered"), "confirmed")
         XCTAssertEqual(ToolsV3.activityStatus("Refunded"), "failed")
         XCTAssertEqual(ToolsV3.activityStatus("Pending"), "in_progress")
-        XCTAssertEqual(ToolsV3.activityStatus("Solvers are filling the swap on NEAR Intents"), "in_progress")
+        XCTAssertEqual(ToolsV3.activityStatus("Relay is filling the swap"), "in_progress")
     }
 
     // MARK: Through the toolbox

@@ -16,7 +16,6 @@ let package = Package(
         .library(name: "HermitUI", targets: ["HermitUI"]),
         .library(name: "HermitWallet", targets: ["HermitWallet"]),
         .library(name: "HermitActivity", targets: ["HermitActivity"]),
-        .library(name: "HermitCloud", targets: ["HermitCloud"]),
     ],
     dependencies: [
         // Wallet: bitcoin-core libsecp256k1 and Keccak-256.
@@ -43,20 +42,13 @@ let package = Package(
             "HermitCore",
             .product(name: "libsecp256k1", package: "swift-secp256k1"),
             .product(name: "CryptoSwift", package: "CryptoSwift"),
-        ], resources: [.copy("Resources/bip39-english.txt"), .process("Resources/Bundled")]),
-        // HermitCloud: Private Cloud mode on NEAR AI Cloud (TEE inference), and the on-device attestation checks behind it.
-        .target(name: "HermitCloud", dependencies: [
-            "HermitCore",
-            .product(name: "libsecp256k1", package: "swift-secp256k1"),
-            .product(name: "CryptoSwift", package: "CryptoSwift"),
-        ], resources: [.process("Resources")]),
-        .target(name: "HermitUI", dependencies: ["HermitCore", "HermitModel", "HermitWallet", "HermitCloud"], resources: [.process("Resources")]),
+        ], resources: [.copy("Resources/bip39-english.txt")]),
+        .target(name: "HermitUI", dependencies: ["HermitCore", "HermitModel", "HermitWallet"], resources: [.process("Resources")]),
         .testTarget(name: "HermitCoreTests", dependencies: ["HermitCore"], resources: [.copy("Fixtures")]),
         .testTarget(name: "HermitUITests", dependencies: ["HermitUI"]),
         // The model catalog, the upgrade from an older model to a newer one, and which prompt a model gets.
         .testTarget(name: "HermitModelTests", dependencies: ["HermitModel", "HermitCore"]),
         .testTarget(name: "HermitWalletTests", dependencies: ["HermitWallet"], resources: [.copy("Fixtures")]),
-        .testTarget(name: "HermitCloudTests", dependencies: ["HermitCloud"], resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v5]
 )

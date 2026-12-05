@@ -22,7 +22,7 @@ final class EarnExploreLogicTests: XCTestCase {
         XCTAssertTrue(names("ai").contains("Virtuals"))
         XCTAssertFalse(names("base").contains("Coinbase Sales"))
         XCTAssertTrue(names("solana").isSuperset(of: ["Jupiter", "Kamino", "Pump.fun"]))
-        XCTAssertEqual(names("near"), ["NEAR Intents", "Rhea Finance", "Meta Pool"])
+        XCTAssertTrue(names("near").isEmpty)
     }
 
     func testParentChangeNeedsMembersToMatchTheTotal() throws {

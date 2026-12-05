@@ -167,12 +167,16 @@ public final class AppModel {
     /// The on-device models (download, pick, delete).
     public let models: ModelStore
 
-    /// Defaults to the mode agent: the on-device model, or Private Cloud (NEAR AI, TEE) when picked in the chat box.
+    /// Defaults to the on-device model, with the full toolbox.
     public init(agent: Agent? = nil, models: ModelStore? = nil) {
         ToolChat.bioWord = Device.bio
         let models = models ?? .shared
         self.models = models
-        self.agent = agent ?? ModeAgent(local: HybridAgent(store: models))
+        self.agent = agent ?? {
+            let local = HybridAgent(store: models)
+            local.local.toolbox = HermitToolbox.onDevice
+            return local
+        }()
         persist = !SnapshotMode.active
         #if DEBUG
         // `-hermitFresh YES`: start like a new install (no saved chats or name read, nothing written back), so store
@@ -218,7 +222,6 @@ public final class AppModel {
         if route == .home, tabRequest == "help" { tabRequest = nil; showHelp() }
         if d.bool(forKey: "hermitDrawer") { drawerOpen = true }
         if d.bool(forKey: "hermitDownload") { models.download(models.selectedID) }
-        if let m = d.string(forKey: "hermitMode").flatMap({ ChatMode(rawValue: $0) }) { d.set(m.rawValue, forKey: ChatMode.key) }
         if let q = d.string(forKey: "hermitAsk"), !q.isEmpty {
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(1))
@@ -527,7 +530,6 @@ public final class AppModel {
         case .card(let c): m.card = c
         case .actions(let a): m.actions = a
         case .block(let b): m.blocks.append(b)
-        case .proof(let p): m.proof = p
         }
     }
 
@@ -602,12 +604,6 @@ public final class AppModel {
         }
         approvedIDs.insert(a.title)
         approvalCount += 1
-        // Flight recorder (hermit-blackbox.near): a fingerprint of this AI-prepared decision, when the user turned it on.
-        if BlackBox.isOn, a.perform != nil || hash != nil {
-            let modelID = ChatMode.current == .cloud ? "near-ai-cloud" : models.selectedID
-            let (k, t, l, c, w, s) = (a.kind, a.title, a.lines, a.checks, a.warnings, a.success)
-            Task.detached { await BlackBox.note(kind: k, title: t, lines: l, checks: c, warnings: w, result: s, tx: hash, model: modelID) }
-        }
         guard route == .home, inChat else { toast(a.success); return }
         // The button that opened this review is done: take it out of every message it was in.
         for i in messages.indices {
@@ -666,7 +662,7 @@ public final class AppModel {
     var canRunInBackground: Bool {
         guard persist, !busy, approval == nil, backgroundTask == nil, !user.isEmpty else { return false }
         guard Date().timeIntervalSince(lastSendAt) >= 30 else { return false }
-        return ChatMode.current == .cloud || models.readyModel != nil
+        return models.readyModel != nil
     }
 
     /// Answers `prompt` in a new saved chat without touching the open one: no route change, `messages`, `currentID` and

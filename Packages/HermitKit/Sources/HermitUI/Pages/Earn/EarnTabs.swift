@@ -5,7 +5,7 @@ import HermitCore
 // MARK: Positions
 
 /// Everything already earning, read from chain for every wallet: Aave v3 supplies on Ethereum, Base and Arbitrum
-/// (aToken balances, which grow with interest) with the live supply APY and Withdraw, NEAR staked with validators
+/// (aToken balances, which grow with interest) with the live supply APY and Withdraw
 /// (EarnStakedNear), and the Hyperliquid account.
 /// Nothing here is sample data.
 struct EarnPositions: View {
@@ -60,7 +60,6 @@ struct EarnPositions: View {
                     MarketSource(text: "Read \(Freshness.ago(savedAt)). Updating…").padding(.top, 6)
                 }
             }
-            EarnStakedNear()
             TradeSection(title: "Hyperliquid") {
                 if let a = hl.account, a.accountValue > 0 {
                     HStack {

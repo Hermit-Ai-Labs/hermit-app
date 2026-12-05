@@ -74,7 +74,7 @@ struct WalletsPage: View {
                 if vm.hasFunds { open(.swap(from: nil, bridge: bridge, token: nil, chain: nil)) } else { model.fundGoal = .wallet }
             }
         case "quote": open(.tryQuote(from: nil))
-        case "fund-any": FundSheet.startAnyChain = true; model.fundGoal = .wallet
+        case "fund-any": model.fundGoal = .wallet
         case "security", "policy": vm.openTab = "security"; if let w = vm.wallets.first, vm.wallets.count == 1 { selected = w.id }
         case "agent-swap": if let i = vm.pendingSwap { vm.pendingSwap = nil; open(.agentSwap(i)) }
         case "receive", "deposit": open(.receive(wallet: nil))
@@ -137,8 +137,6 @@ struct WalletsPage: View {
             AddWalletSheet(vm: vm, custody: custody, start: start ?? .pick) { w in withAnimation(.smooth) { selected = w.id } }
         case .phrase(let id):
             RecoveryPhraseSheet(vm: vm, walletID: id)
-        case .budgets(let id):
-            GuardBudgetsSheet(vm: vm, walletID: id, reopen: { open(.budgets(wallet: id)) })
         }
     }
 }
@@ -155,7 +153,6 @@ enum WalletSheet: Identifiable {
     case activity(ActivityItem)
     case addWallet(WalletAccount.Custody, start: AddWalletSheet.Step?)
     case phrase(String)
-    case budgets(wallet: String)
 
     var id: String {
         switch self {
@@ -170,11 +167,10 @@ enum WalletSheet: Identifiable {
         case .activity(let a): "activity-\(a.id)"
         case .addWallet(let c, _): "add-\(c.rawValue)"
         case .phrase(let id): "phrase-\(id)"
-        case .budgets: "budgets"
         }
     }
 
     var needsWallet: Bool {
-        switch self { case .send, .swap, .tryQuote, .agentSwap, .transfer, .receive, .phrase, .budgets: true; default: false }
+        switch self { case .send, .swap, .tryQuote, .agentSwap, .transfer, .receive, .phrase: true; default: false }
     }
 }

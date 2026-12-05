@@ -62,7 +62,6 @@ struct EarnSavings: View {
             if !list.isEmpty {
                 MarketSource(text: "Live rates from DefiLlama. Rates change; past rates aren't a promise." + feed.ageNote).padding(.top, 10)
             }
-            EarnStakeNear()
         }
         .marketPoll(every: 600) { await feed.refresh() }
     }

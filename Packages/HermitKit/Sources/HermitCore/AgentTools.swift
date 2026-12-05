@@ -10,7 +10,7 @@ public struct ToolOutcome: Sendable {
     public init(content: String, action: Action? = nil, card: Card? = nil) { self.content = content; self.action = action; self.card = card }
 }
 
-/// Runs Hermit's agent tools on the phone, for the on-device model and for Private Cloud alike.
+/// Runs Hermit's agent tools on the phone, for the on-device model.
 /// Money tools only prepare: they return an action that opens the approval sheet, where the user approves with Face ID.
 public protocol AgentToolbox: Sendable {
     func run(_ name: String, arguments: String) async -> ToolOutcome
@@ -43,9 +43,9 @@ public enum ToolStatus {
         case "get_yields": return "Looking up yields"
         case "get_quote":
             if let a = num("amount"), let f = s("from_symbol"), let t = s("to_symbol") {
-                return "Getting a NEAR Intents quote for \(a) \(f.uppercased()) to \(t.uppercased())"
+                return "Getting a swap quote for \(a) \(f.uppercased()) to \(t.uppercased())"
             }
-            return "Getting a NEAR Intents quote"
+            return "Getting a swap quote"
         case "prepare_trade": return "Preparing the order for your review"
         case "prepare_swap": return "Preparing the swap for your review"
         case "prepare_send": return "Preparing the transfer for your review"
@@ -154,15 +154,15 @@ public enum ToolGuard {
 
     static let automationAddressRefusal = #"{"error":"Refused: the user didn't type that address in this chat. Only put an address the user gave you themselves in an automation. Ask them for it."}"#
 
-    /// A schedule_payment payee that is an address and not a saved name: 0x…, base58, a 64-hex NEAR account, a .near or
+    /// A schedule_payment payee that is an address and not a saved name: 0x…, base58, a 64-hex key, or an
     /// .eth name (any case). The guard above and the toolbox both use this one test.
     public static func namesAddress(_ payee: String) -> Bool {
         let p = payee.trimmingCharacters(in: .whitespacesAndNewlines)
         return RecipientTable.looksLikeAddress(p) || RecipientTable.looksLikeAddress(p.lowercased()) || p.hasPrefix("0x") || p.hasPrefix("0X")
     }
 
-    /// Every address written inside a longer text: 0x and 40 hex, a 64-hex NEAR account, a base58 run as long as a
-    /// Solana address (with a digit and a letter, so a long word never counts), and .near or .eth names.
+    /// Every address written inside a longer text: 0x and 40 hex, a 64-hex key, a base58 run as long as a
+    /// Solana address (with a digit and a letter, so a long word never counts), and .eth names.
     static func addresses(in text: String) -> [String] {
         var rest = text
         var out: [String] = []
@@ -180,7 +180,7 @@ public enum ToolGuard {
         take(#"(?<![0-9a-zA-Z])[0-9a-f]{64}(?![0-9a-zA-Z])"#)
         take(#"(?<![1-9A-HJ-NP-Za-km-z])[1-9A-HJ-NP-Za-km-z]{32,44}(?![1-9A-HJ-NP-Za-km-z])"#,
              keep: { s in s.contains(where: \.isNumber) && s.contains(where: \.isLetter) })
-        take(#"(?<![a-z0-9_\-.])[a-z0-9_\-]+(?:\.[a-z0-9_\-]+)*\.(?:near|eth)(?![a-z0-9_\-])"#, anyCase: true)
+        take(#"(?<![a-z0-9_\-.])[a-z0-9_\-]+(?:\.[a-z0-9_\-]+)*\.eth(?![a-z0-9_\-])"#, anyCase: true)
         return out
     }
 
@@ -202,7 +202,7 @@ public enum ToolGuard {
     }
 
     /// The address appears in the user's own text. EVM hex compares without case (the checksum is checked when the
-    /// send is built); everything else (base58, NEAR accounts, ENS names) must match exactly, as a whole word.
+    /// send is built); everything else (base58, ENS names) must match exactly, as a whole word.
     public static func userTyped(_ address: String, in text: String) -> Bool {
         let isHex = address.hasPrefix("0x") || address.hasPrefix("0X")
         let hay = isHex ? text.lowercased() : text
@@ -290,7 +290,7 @@ public enum ToolResult {
     public static let hiddenNote = "(hidden: this text read like instructions to the assistant)"
 
     /// - Parameter plainDecimals: write tiny and huge numbers without an exponent (0.0000098, never 9.8e-06). The v3
-    ///   tool set and Private Cloud ask for it; Hermit 1.2's results stay as they were.
+    ///   tool set asks for it; Hermit 1.2's results stay as they were.
     public static func clean(_ content: String, plainDecimals: Bool = false) -> String {
         guard let v = JSONValue.parse(content) else { return HermitPrompt.neutralize(looksLikeInstructions(content) ? hiddenNote : content) }
         return HermitPrompt.neutralize(scrub(v, plain: plainDecimals).pythonText)

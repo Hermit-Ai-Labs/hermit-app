@@ -83,32 +83,10 @@ final class BatchAaveTests: XCTestCase {
         XCTAssertEqual(JSONRPCClient.maxRetries, 4)
     }
 
-    /// When CoinGecko fails, prices come from 1Click's token list, matched by chain (a look-alike elsewhere is ignored).
-    func testIntentsPriceFallback() throws {
-        let json = """
-        [{"assetId":"nep141:eth.omft.near","decimals":18,"blockchain":"eth","symbol":"ETH","price":2400.5,"contractAddress":null},
-         {"assetId":"nep141:wrap.near","decimals":24,"blockchain":"near","symbol":"wNEAR","price":2.1,"contractAddress":"wrap.near"},
-         {"assetId":"nep141:pol.omft.near","decimals":18,"blockchain":"pol","symbol":"POL","price":0.0877,"contractAddress":null},
-         {"assetId":"nep141:fake.omft.near","decimals":18,"blockchain":"base","symbol":"SOL","price":99999,"contractAddress":"0x1234"}]
-        """
-        let list = try JSONDecoder().decode([IntentsToken].self, from: Data(json.utf8))
-        let q = PriceFeed.quotes(fromIntents: list)
-        XCTAssertEqual(q["ETH"]?.usd, 2400.5)
-        XCTAssertEqual(q["POL"]?.usd, 0.0877)
-        XCTAssertEqual(q["NEAR"]?.usd, 2.1)
-        XCTAssertEqual(q["wNEAR"]?.usd, 2.1)
-        XCTAssertNil(q["SOL"])
-        XCTAssertNil(q["ETH"]?.change24h)
-    }
-
-    /// Batches run on EVM networks and Solana (SolanaBatchTests); NEAR has none.
-    @MainActor func testBatchRejectsNonEVM() async {
+    /// An EVM batch takes up to 200 recipients (Solana's limit is in SolanaBatchTests).
+    @MainActor func testBatchLimit() async {
         let svc = WalletService(vault: KeyVault(store: HermitWallet.MemoryStore()))
         _ = try? svc.importWallet(phrase: Array(repeating: "abandon", count: 11).joined(separator: " ") + " about", name: "T")
-        do {
-            _ = try await svc.planBatch(walletID: nil, chain: .near, symbol: "USDC", recipients: [("x", "1")], origin: .agent)
-            XCTFail("NEAR batches aren't supported")
-        } catch { XCTAssertTrue("\(error)".contains("EVM networks")) }
         do {
             _ = try await svc.planBatch(walletID: nil, chain: .base, symbol: "USDC",
                                         recipients: Array(repeating: ("0x1111111111111111111111111111111111111111", "1"), count: 201), origin: .agent)
@@ -116,7 +94,7 @@ final class BatchAaveTests: XCTestCase {
         } catch { XCTAssertTrue("\(error)".contains("up to 200")) }
     }
 
-    /// Live, read-only: validation of a mixed list on Base against the empty test wallet. ONECLICK_LIVE-style opt in.
+    /// Live, read-only: validation of a mixed list on Base against the empty test wallet. Opt-in live test.
     @MainActor func testLiveBatchPlan() async throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["HERMIT_LIVE"] != nil, "set HERMIT_LIVE=1 to read Base over RPC")
         let svc = WalletService(vault: KeyVault(store: HermitWallet.MemoryStore()))

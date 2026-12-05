@@ -84,7 +84,7 @@ struct BalanceCard<Sub: View>: View {
                 if vm.hasFunds {
                     RoundAction(title: "Bridge", symbol: "point.3.connected.trianglepath.dotted") { open(.swap(from: walletID, bridge: true, token: nil, chain: nil)) }
                 } else {
-                    // No funds yet: live NEAR Intents quotes anyway (dry, nothing to sign).
+                    // No funds yet: live Relay quotes anyway (nothing to sign).
                     RoundAction(title: "Try a quote", symbol: "sparkle.magnifyingglass") { open(.tryQuote(from: walletID)) }
                 }
             }
@@ -446,15 +446,15 @@ struct ActivityList: View {
             if feed.loading && items.isEmpty {
                 MarketStatus(kind: .loading("Reading your history"))
             } else if items.isEmpty && feed.loadedOnce {
-                EmptyNote(text: "Deposits, sends and swaps show here. Solana and NEAR come straight from the chain.")
+                EmptyNote(text: "Deposits, sends and swaps show here. Solana comes straight from the chain.")
             }
             RowList(items: items) { a in ActivityRow(item: a, wallet: walletID == nil ? vm.wallet(a.walletID)?.name : nil) { open(.activity(a)) } }
             if !feed.failed.isEmpty {
                 MarketStatus(kind: .failed("Couldn't read all of the \(feed.failed.joined(separator: ", ")) history")) { Task { await feed.refresh(force: true) } }
             }
             if feed.loadedOnce {
-                MarketSource(text: feed.hasExplorerKey ? "Solana, NEAR and EVM history from the chain, plus what Hermit did on this device."
-                             : "Solana and NEAR from the chain. Base, Arbitrum and Ethereum show what Hermit did on this device.").padding(.top, 8)
+                MarketSource(text: feed.hasExplorerKey ? "Solana and EVM history from the chain, plus what Hermit did on this device."
+                             : "Solana from the chain. Base, Arbitrum and Ethereum show what Hermit did on this device.").padding(.top, 8)
             }
         }
         .task(id: vm.wallets.map(\.id)) { await feed.refresh() }
@@ -470,7 +470,7 @@ struct ExplorerLinks: View {
     var chain: Chain?
     var body: some View {
         if let w = vm.wallet(walletID) ?? vm.wallets.first {
-            let chains = chain.map { [$0] } ?? [Chain.ethereum, .base, .solana, .near]
+            let chains = chain.map { [$0] } ?? [Chain.ethereum, .base, .solana]
             VStack(alignment: .leading, spacing: 6) {
                 Text("Received transfers and older history are on the explorer\(walletID == nil && vm.wallets.count > 1 ? " (\(w.name))" : ""):")
                     .font(.system(size: 12.5)).foregroundStyle(Theme.hint)
@@ -573,8 +573,6 @@ struct OneWalletView: View {
                     VStack(spacing: 14) { header; NetworksCard(vm: vm, wallet: wallet) }
                 }
             }
-            NearAccountCard(vm: vm, wallet: wallet, open: open).padding(.top, 14)
-            IntentsActiveList().padding(.top, 14)
             manage.padding(.top, 14)
             PageTabs(tabs: [("tokens", "Tokens"), ("gas", "Gas"), ("activity", "Activity"), ("security", "Security")], selection: $tab)
                 .padding(.top, 20)
@@ -615,7 +613,6 @@ struct OneWalletView: View {
             VStack(alignment: .leading, spacing: 4) {
                 if let a = wallet.evmAddress { addressLine(a, chains: Chain.evmMainnets, name: "EVM") }
                 if let a = wallet.solanaAddress { addressLine(a, chains: [.solana], name: "Solana") }
-                if let a = wallet.record.nearAccount { addressLine(a, chains: [.near], name: "NEAR") }
             }
             .padding(.top, 4)
         }
@@ -638,12 +635,9 @@ struct OneWalletView: View {
         VStack(alignment: .leading, spacing: 14) {
             DetailLines(lines: [("Keys", "Made and kept on this device"), ("Recovery phrase", "\(wallet.record.wordCount) words, \(wallet.backedUp ? "backed up" : "not backed up")"),
                                 ("Created", wallet.record.created.formatted(date: .abbreviated, time: .omitted)),
-                                ("EVM path", KeyVault.evmPath), ("Solana path", KeyVault.solanaPath), ("NEAR path", KeyVault.nearPath)],
-                        monoKeys: ["EVM path", "Solana path", "NEAR path"])
+                                ("EVM path", KeyVault.evmPath), ("Solana path", KeyVault.solanaPath)],
+                        monoKeys: ["EVM path", "Solana path"])
             SpendPolicyCard(vm: vm)
-            OnChainSafetyCards(vm: vm, wallet: wallet)
-            GuardBudgetsCard(vm: vm, wallet: wallet, open: open)
-            IntentsKeyCard()
             ButtonPair {
                 Button("Show recovery phrase") { open(.phrase(wallet.id)) }.buttonStyle(WideButton())
             } second: {

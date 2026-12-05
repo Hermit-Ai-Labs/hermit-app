@@ -117,10 +117,8 @@ const RC = { x: 828, w: 284 }, RP = { x: RC.x + 14, w: RC.w - 28 };   // right c
 const LOOP = { x: 88, w: 716 };
 const cx = LOOP.x + LOOP.w / 2 + 6, r = 180;
 
-// device label and the Private Cloud note
+// device label
 el('On your iPhone or Mac', 88, 258, null, null, 'zlDev', 'zl');
-const pcn = el('Private Cloud mode: same tools, guard and cleaner', 0, 258, null, null, 'pcn', 'note');
-pcn.style.left = (DEV.x + DEV.w - 24 - pcn.offsetWidth) + 'px'; R.pcn.x = DEV.x + DEV.w - 24 - pcn.offsetWidth;
 
 // your input
 const IZ = { y: 300 }, IP = IZ.y + 50;

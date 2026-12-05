@@ -43,7 +43,6 @@ public struct PreparedSend: Sendable, Identifiable {
     enum Payload: Sendable {
         case evm(EIP1559Transaction)
         case solana(instructions: [SolanaInstruction])
-        case near(receiver: String, actions: [NearAction])
     }
 
     public var symbol: String { token?.symbol ?? chain.nativeSymbol }
@@ -66,7 +65,7 @@ public struct PreparedSend: Sendable, Identifiable {
     }
     func short(_ a: String) -> String { a.count > 14 ? "\(a.prefix(6))…\(a.suffix(4))" : a }
 
-    /// The same send with a different hazard scan (a 1Click deposit swaps the address-book check for the quote's checks).
+    /// The same send with a different hazard scan (a swap deposit swaps the address-book check for the quote's checks).
     func with(checks: [HazardCheck], recipientInput: String? = nil) -> PreparedSend {
         PreparedSend(walletID: walletID, chain: chain, token: token, amount: amount, recipientInput: recipientInput ?? self.recipientInput,
                      recipient: recipient, networkFee: networkFee, checks: checks, payload: payload, usdEstimate: usdEstimate)
@@ -114,7 +113,6 @@ public final class WalletService {
 
     @ObservationIgnored private var evmClients: [String: EVMClient] = [:]
     @ObservationIgnored private var solClients: [String: SolanaClient] = [:]
-    public let nearClient = NearClient()
 
     public init(vault: KeyVault = .makeDefault(), addressBook: AddressBook = AddressBook(), spendLimit: SpendLimit = SpendLimit(),
                 sendLog: SendLog = SendLog()) {
@@ -180,8 +178,8 @@ public final class WalletService {
         await withTaskGroup(of: (String, [Balance]?).self) { g in
             for c in list {
                 let address = w.address(on: c)
-                let ec = c.kind == .evm ? evm(c) : nil, sc = c.kind == .solana ? sol(c) : nil, nc = nearClient
-                g.addTask { (c.id, try? await Self.fetchBalances(chain: c, address: address, evm: ec, solana: sc, near: nc)) }
+                let ec = c.kind == .evm ? evm(c) : nil, sc = c.kind == .solana ? sol(c) : nil
+                g.addTask { (c.id, try? await Self.fetchBalances(chain: c, address: address, evm: ec, solana: sc)) }
             }
             for await (id, b) in g {
                 if let b { balancesByChain[id] = b } else { failures.append(id) }
@@ -198,12 +196,11 @@ public final class WalletService {
     /// One network's balances for one wallet, or nil when it didn't answer. It gets `balanceDeadline` seconds; a read that
     /// fails fast (an error, not silence) is tried once more. A network that goes quiet isn't retried: it already held
     /// its turn for the full deadline, and the next refresh asks again.
-    nonisolated static func readBalances(chain: Chain, address: String, evm: EVMClient?, solana: SolanaClient?,
-                                         near: NearClient?) async -> [Balance]? {
+    nonisolated static func readBalances(chain: Chain, address: String, evm: EVMClient?, solana: SolanaClient?) async -> [Balance]? {
         for attempt in 0..<2 {
             if Task.isCancelled { return nil }
             let r = await withDeadline(balanceDeadline) {
-                try await Self.fetchBalances(chain: chain, address: address, evm: evm, solana: solana, near: near)
+                try await Self.fetchBalances(chain: chain, address: address, evm: evm, solana: solana)
             }
             if let value = r.value { return value }
             if r.timedOut || attempt == 1 { return nil }
@@ -242,7 +239,6 @@ public final class WalletService {
                                        evm: c.kind == .evm ? evm(c) : nil, solana: c.kind == .solana ? sol(c) : nil))
             }
         }
-        let nc = nearClient
         let work = jobs
         return AsyncStream { continuation in
             let task = Task {
@@ -250,7 +246,7 @@ public final class WalletService {
                     for j in work {
                         g.addTask {
                             BalanceUpdate(walletID: j.walletID, chain: j.chain,
-                                          balances: await Self.readBalances(chain: j.chain, address: j.address, evm: j.evm, solana: j.solana, near: nc))
+                                          balances: await Self.readBalances(chain: j.chain, address: j.address, evm: j.evm, solana: j.solana))
                         }
                     }
                     for await u in g { continuation.yield(u) }
@@ -271,8 +267,7 @@ public final class WalletService {
         return (out, failed)
     }
 
-    nonisolated static func fetchBalances(chain: Chain, address: String, evm: EVMClient?, solana: SolanaClient?,
-                                          near: NearClient? = nil) async throws -> [Balance] {
+    nonisolated static func fetchBalances(chain: Chain, address: String, evm: EVMClient?, solana: SolanaClient?) async throws -> [Balance] {
         switch chain.kind {
         case .evm:
             guard let c = evm else { return [] }
@@ -301,16 +296,6 @@ public final class WalletService {
                 out.append(Balance(chain: chain, token: t, amount: held[m] ?? 0))
             }
             return out
-        case .near:
-            // No NEAR account on this wallet yet: nothing to show (not zero; the wallet page offers to add one).
-            guard let c = near, !address.isEmpty else { return [] }
-            // An implicit account that has never received NEAR doesn't exist yet: its balance really is 0.
-            let state = try await c.account(address)
-            var out = [Balance(chain: chain, token: nil, amount: state?.available ?? 0)]
-            for t in chain.tokens {
-                out.append(Balance(chain: chain, token: t, amount: state == nil ? 0 : try await c.ftBalance(token: t.address, owner: address)))
-            }
-            return out
         }
     }
 
@@ -336,8 +321,7 @@ public final class WalletService {
     public func whitelistBlock(chain: Chain, to: String) -> String? {
         guard UserDefaults.standard.bool(forKey: "hermit.wallet.whitelistOnly") else { return nil }
         let a = to.trimmingCharacters(in: .whitespacesAndNewlines)
-        let own = wallets.contains { $0.evmAddress.caseInsensitiveCompare(a) == .orderedSame || $0.solanaAddress == a
-            || ($0.nearAccount != nil && $0.nearAccount == a.lowercased()) }
+        let own = wallets.contains { $0.evmAddress.caseInsensitiveCompare(a) == .orderedSame || $0.solanaAddress == a }
         guard !own else { return nil }
         guard let e = addressBook.entry(for: a, kind: chain.kind), let label = e.label else {
             return "Whitelist only is on and this address isn't saved. Save it first, or turn off Whitelist only."
@@ -352,7 +336,7 @@ public final class WalletService {
         return try await prepareTransfer(walletID: walletID, chain: chain, to: to, value: value, token: tok)
     }
 
-    /// The send without the Whitelist only rule, for a deposit address a swap's quote gave (NEAR Intents): the user
+    /// The send without the Whitelist only rule, for a deposit address a swap's quote gave: the user
     /// isn't paying someone there, and the swap has its own review.
     func prepareTransfer(walletID: UUID?, chain: Chain, to: String, value: UInt128, token tok: Token?) async throws -> PreparedSend {
         guard let w = walletID.flatMap({ id in wallets.first { $0.id == id } }) ?? selected else { throw WalletError.vault("Create or import a wallet first.") }
@@ -361,7 +345,6 @@ public final class WalletService {
         switch chain.kind {
         case .evm: return try await prepareEVM(w, chain, to: to, value: value, token: tok)
         case .solana: return try await prepareSolana(w, chain, to: to, value: value, token: tok)
-        case .near: return try await prepareNear(w, chain, to: to, value: value, token: tok)
         }
     }
 
@@ -592,8 +575,6 @@ public final class WalletService {
                 throw WalletError.pending(hash: sig, explorer: p.chain.explorerURL(tx: sig)?.absoluteString)
             }
             receipt = TxReceipt(chain: p.chain, hash: sig, success: status.0, block: status.1)
-        case .near(let receiver, let actions):
-            receipt = try await sendNear(w, receiver: receiver, actions: actions, reason: reason)
         }
         if receipt.success {
             recordSend(p, walletID: w.id, hash: receipt.hash)

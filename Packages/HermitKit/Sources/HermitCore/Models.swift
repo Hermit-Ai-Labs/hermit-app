@@ -24,18 +24,16 @@ public struct Message: Identifiable, Equatable, Sendable, Codable {
     public var note: Bool
     /// Set on automation runs: "Oct 20, 09:00".
     public var run: String?
-    /// Private Cloud replies: what was verified about the enclave that wrote this answer.
-    public var proof: CloudProof?
 
     public init(id: UUID = UUID(), role: Role, text: String = "", status: String? = nil, steps: Int = 0, tools: [String] = [],
                 card: Card? = nil, blocks: [Block] = [], actions: [Action] = [], done: Bool = true,
-                attachment: Attachment? = nil, note: Bool = false, run: String? = nil, proof: CloudProof? = nil) {
+                attachment: Attachment? = nil, note: Bool = false, run: String? = nil) {
         self.id = id; self.role = role; self.text = text; self.status = status; self.steps = steps; self.tools = tools
         self.card = card; self.blocks = blocks; self.actions = actions; self.done = done
-        self.attachment = attachment; self.note = note; self.run = run; self.proof = proof
+        self.attachment = attachment; self.note = note; self.run = run
     }
 
-    enum CodingKeys: String, CodingKey { case id, role, text, status, steps, tools, card, blocks, actions, done, attachment, note, run, proof }
+    enum CodingKeys: String, CodingKey { case id, role, text, status, steps, tools, card, blocks, actions, done, attachment, note, run }
 
     /// A saved message comes back without its money buttons: a review's closure (what signs and sends) is never saved,
     /// so after a relaunch such a button would open a review with nothing behind it. Everything else is as saved.
@@ -54,7 +52,6 @@ public struct Message: Identifiable, Equatable, Sendable, Codable {
         attachment = try c.decodeIfPresent(Attachment.self, forKey: .attachment)
         note = try c.decode(Bool.self, forKey: .note)
         run = try c.decodeIfPresent(String.self, forKey: .run)
-        proof = try c.decodeIfPresent(CloudProof.self, forKey: .proof)
         actions.removeAll { $0.approval != nil }
         blocks = blocks.compactMap { (b: Block) -> Block? in
             guard case .actions(let list) = b else { return b }

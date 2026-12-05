@@ -268,7 +268,7 @@ struct AddWalletSheet: View {
             OfflineKeysBadge()
             FormField(label: "Name") { BoxedTextField(placeholder: "e.g. Savings", text: $name) }
             DetailLines(lines: [("Keys", "Made and kept on \(Device.here)"), ("Locked by", "\(Device.unlock)"),
-                                ("Recovery phrase", "12 new words"), ("Addresses", "EVM chains, Solana and NEAR")])
+                                ("Recovery phrase", "12 new words"), ("Addresses", "EVM chains and Solana")])
             if let error { Text(error).font(.system(size: 12.5)).foregroundStyle(Theme.red) }
             NoteBox(symbol: "checkmark.shield", text: "Next you'll see your 12 words once. Write them on paper: they're the only way to restore this wallet.")
         } foot: {

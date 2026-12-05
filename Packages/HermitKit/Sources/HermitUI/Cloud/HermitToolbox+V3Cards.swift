@@ -283,7 +283,7 @@ extension HermitToolbox {
         if vm.hasWallet, !vm.loaded { await vm.refresh() }
         let symbol = ToolsV3.text(a, "symbol").uppercased()
         var candidates: [ChainKind: [Chain]] = [:]
-        for kind in [ChainKind.evm, .solana, .near] { candidates[kind] = ToolsV3.payChains(kind: kind, symbol: symbol) }
+        for kind in [ChainKind.evm, .solana] { candidates[kind] = ToolsV3.payChains(kind: kind, symbol: symbol) }
         var held: [String: Double] = [:]
         if let w = agentWallet {
             for chains in candidates.values { for c in chains { held[c.id] = vm.balance(of: symbol, wallet: w.id, chain: c) } }

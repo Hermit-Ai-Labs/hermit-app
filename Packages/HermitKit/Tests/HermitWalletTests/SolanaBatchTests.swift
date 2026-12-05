@@ -922,7 +922,6 @@ final class SolanaBatchTests: XCTestCase {
         XCTAssertTrue(WalletService.batchSupported(.solana))
         XCTAssertTrue(WalletService.batchSupported(.solanaDevnet))
         XCTAssertTrue(WalletService.batchSupported(.base))
-        XCTAssertFalse(WalletService.batchSupported(.near))
         let svc = service(HermitWallet.MemoryStore())
         _ = try? svc.importWallet(phrase: phrase, name: "T")
         // Over the Solana limit: the Solana planner answers (its limit, not EVM's 200), before any network call.
@@ -931,9 +930,5 @@ final class SolanaBatchTests: XCTestCase {
             _ = try await svc.planBatch(walletID: nil, chain: .solana, symbol: "USDC", recipients: many, origin: .user)
             XCTFail("over the Solana limit")
         } catch { XCTAssertTrue(message(error).contains("A Solana batch takes up to 50"), message(error)) }
-        do {
-            _ = try await svc.planBatch(walletID: nil, chain: .near, symbol: "USDC", recipients: [("alice.near", "1")], origin: .user)
-            XCTFail("NEAR has no batches")
-        } catch { XCTAssertTrue(message(error).contains("On NEAR, send one at a time"), message(error)) }
     }
 }

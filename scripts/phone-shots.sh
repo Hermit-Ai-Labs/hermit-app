@@ -1,12 +1,12 @@
 #!/bin/zsh
 # Screenshots of every iPhone screen from the real app in the simulator (Debug build, launch arguments pick the page).
 #   zsh scripts/phone-shots.sh [name ...]      default: all. Output: $OUT/<name>.png (default ~/hermit/shots)
-#   SIM="Hermit NEAR" DD=~/hermit/dd-near OUT=~/hermit/shots-near NOBUILD=1 zsh scripts/phone-shots.sh wallets-w
+#   SIM="Hermit" DD=~/hermit/dd OUT=~/hermit/shots NOBUILD=1 zsh scripts/phone-shots.sh wallets-w
 # Launch arguments (DEBUG only, AppModel / DebugLaunch.swift; -hermitSteps YES opens a reply's tool steps):
 #   -hermitRoute <page> -hermitTab <tab or wallets flow> -hermitDrawer YES -hermitSheet <sheet> -hermitScroll bottom|<y>
 #   -hermitDapp <url> -hermitDappAsk connect|sign|sol-connect|sol-tx (Explore's in-app browser, Pages/Browser/DappBrowser.swift)
 #   -hermitAttach csv|pdf|photo with -hermitAsk (Debug/DebugFixtures.swift; also -hermitSheet batch-review|batch-status|batch-card|aave-deposit|aave-withdraw)
-#   -hermitTestWallet YES (memory-only vault with the public "abandon … about" phrase) -hermitMode cloud -hermitAsk <text>
+#   -hermitTestWallet YES (memory-only vault with the public "abandon … about" phrase) -hermitAsk <text>
 # Per shot, @dark shoots in dark appearance and @xl at a larger Dynamic Type size; @w adds the test wallet.
 set -uo pipefail
 cd "${0:A:h}/.."
@@ -20,23 +20,17 @@ SHOTS=(
   "home|-hermitRoute home"
   "home-w|@w -hermitRoute home"
   "home-markets|-hermitRoute home -hermitScrollEnd YES"
-  "home-cloud|-hermitRoute home -hermitMode cloud"
   "home-xl|@xl -hermitRoute home"
   "home-dark|@dark -hermitRoute home"
   "drawer|-hermitRoute home -hermitDrawer YES"
   "sheet-models|-hermitRoute home -hermitSheet models"
-  "chat-cloud|@w -hermitSteps YES -hermitRoute home -hermitMode cloud -hermitAsk What_is_my_NEAR_balance_and_what_would_I_get_for_1_USDC_on_Base_in_NEAR?"
-  "chat-send|@w -hermitSteps YES -hermitRoute home -hermitMode cloud -hermitAsk Send_1_USDT_on_NEAR_to_alice.near"
-  "chat-swap|@w -hermitSteps YES -hermitRoute home -hermitMode cloud -hermitAsk Swap_5_USDT_on_NEAR_to_NEAR"
-  "chat-bridge|@w -hermitSteps YES -hermitRoute home -hermitMode cloud -hermitAsk Bridge_1_SOL_on_Solana_to_USDC_on_Base"
-  "chat-steps|@w -hermitSteps YES -hermitRoute home -hermitMode cloud -hermitAsk What_are_my_balances,_and_what_would_I_get_for_5_USDT_on_NEAR_in_NEAR?"
-  "chat-csv|@w -hermitRoute home -hermitMode cloud -hermitAttach csv -hermitAsk What's_in_this_file?"
-  "chat-csv-send|@w -hermitRoute home -hermitMode cloud -hermitAttach csv -hermitAsk Send_these_amounts_in_USDC_on_Base"
-  "chat-pdf|@w -hermitRoute home -hermitMode cloud -hermitAttach pdf -hermitAsk Summarize_this_PDF"
-  "chat-photo|@w -hermitRoute home -hermitMode cloud -hermitAttach photo -hermitAsk How_much_did_I_spend?"
-  "chat-quote|@w -hermitSteps YES -hermitRoute home -hermitMode cloud -hermitAsk How_much_NEAR_would_I_get_for_10_USDC_on_Base?"
-  "chat-deposit|@w -hermitSteps YES -hermitRoute home -hermitMode cloud -hermitAsk Deposit_25_USDC_into_Aave_on_Base"
-  "chat-withdraw|@w -hermitSteps YES -hermitRoute home -hermitMode cloud -hermitAsk Withdraw_my_USDC_from_Aave"
+  "chat-bridge|@w -hermitSteps YES -hermitRoute home -hermitAsk Bridge_1_SOL_on_Solana_to_USDC_on_Base"
+  "chat-csv|@w -hermitRoute home -hermitAttach csv -hermitAsk What's_in_this_file?"
+  "chat-csv-send|@w -hermitRoute home -hermitAttach csv -hermitAsk Send_these_amounts_in_USDC_on_Base"
+  "chat-pdf|@w -hermitRoute home -hermitAttach pdf -hermitAsk Summarize_this_PDF"
+  "chat-photo|@w -hermitRoute home -hermitAttach photo -hermitAsk How_much_did_I_spend?"
+  "chat-deposit|@w -hermitSteps YES -hermitRoute home -hermitAsk Deposit_25_USDC_into_Aave_on_Base"
+  "chat-withdraw|@w -hermitSteps YES -hermitRoute home -hermitAsk Withdraw_my_USDC_from_Aave"
   "batch-review|@w -hermitRoute home -hermitSheet batch-review"
   "batch-status|@w -hermitRoute home -hermitSheet batch-status"
   "batch-card|@w -hermitRoute home -hermitSheet batch-card"
@@ -78,7 +72,6 @@ SHOTS=(
   "sheet-transfer|@w -hermitRoute wallets -hermitTab transfer"
   "sheet-history|@w -hermitRoute wallets -hermitTab history"
   "sheet-fund|@w -hermitRoute wallets -hermitSheet fund"
-  "sheet-fund-any|@w -hermitRoute wallets -hermitSheet fund-any"
   "sheet-fund-hl|@w -hermitRoute trade -hermitSheet fund-hyperliquid"
   "sheet-fund-empty|-hermitRoute wallets -hermitSheet fund"
   "dialog-remove|@w -hermitRoute wallets -hermitSheet remove"
@@ -92,7 +85,6 @@ SHOTS=(
   "status-refunded|@w -hermitRoute wallets -hermitSheet status-refunded"
   "status-failed|@w -hermitRoute wallets -hermitSheet status-failed"
   "status-incomplete|@w -hermitRoute wallets -hermitSheet status-incomplete"
-  "sheet-proof|-hermitRoute home -hermitMode cloud -hermitSheet proof"
   "explore|-hermitRoute explore"
   "browser|@w -hermitRoute explore -hermitDapp https://app.uniswap.org/swap"
   "browser-connect|@w -hermitRoute explore -hermitDapp https://app.uniswap.org/swap -hermitDappAsk connect"
@@ -110,8 +102,6 @@ SHOTS=(
   "settings-safety|-hermitRoute settings -hermitTab safety"
   "settings-memory|-hermitRoute settings -hermitTab memory"
   "settings-models|-hermitRoute settings -hermitTab models"
-  "settings-cloud|-hermitRoute settings -hermitTab cloud"
-  "settings-cloud-bottom|-hermitRoute settings -hermitTab cloud -hermitScroll bottom"
   "settings-home|-hermitRoute settings -hermitTab home"
 )
 
@@ -148,7 +138,7 @@ for entry in $SHOTS; do
     # -hermitFresh: no saved chats read or written, so earlier runs never show up in a shot.
     xcrun simctl launch "$UDID" $BID -hermitUser Anon -hermitFresh YES $extra "${a[@]}" >/dev/null
   fi
-  w=${WAIT:-5}; [[ $name == chat-* ]] && w=${CHATWAIT:-40}; [[ $name == sheet-proof || $name == sheet-quote* || $name == home-cloud ]] && w=12; [[ $name == browser* ]] && w=20; [[ $name == aave-* || $name == batch-* ]] && w=12
+  w=${WAIT:-5}; [[ $name == chat-* ]] && w=${CHATWAIT:-40}; [[ $name == sheet-quote* ]] && w=12; [[ $name == browser* ]] && w=20; [[ $name == aave-* || $name == batch-* ]] && w=12
   sleep $w
   xcrun simctl io "$UDID" screenshot --type=png "$OUT/$name.png" >/dev/null 2>&1 && echo "shot $name"
 done

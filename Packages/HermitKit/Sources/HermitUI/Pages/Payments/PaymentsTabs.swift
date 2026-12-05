@@ -33,14 +33,13 @@ import HermitWallet
     model.open(.wallets, tab: "send")
 }
 
-/// The network a payment goes out on: the address picks the family (EVM, Solana, NEAR), then the first network of
-/// that family that carries the token, Base first. nil when none does (SOL to a 0x address, ETH to a NEAR account).
+/// The network a payment goes out on: the address picks the family (EVM or Solana), then the first network of
+/// that family that carries the token, Base first. nil when none does (SOL to a 0x address).
 @MainActor func payChain(address: String, token: String) -> Chain? {
     let family: ChainKind
     switch PayAddress.kind(address) {
     case .evm, .ens: family = .evm
     case .solana: family = .solana
-    case .near: family = .near
     case .none, .invalid: return nil
     }
     let vm = WalletsViewModel.shared
@@ -243,29 +242,26 @@ struct PayPayees: View {
 }
 
 /// Address checks shared by the payee, schedule and transfer forms. The wallet's own checks: an EVM address with a
-/// correct EIP-55 checksum when mixed case, a 32-byte base58 Solana key, a valid NEAR account, or an ENS name.
+/// correct EIP-55 checksum when mixed case, a 32-byte base58 Solana key, or an ENS name.
 enum PayAddress {
-    enum Kind { case none, evm, ens, solana, near, invalid }
+    enum Kind { case none, evm, ens, solana, invalid }
     static func kind(_ raw: String) -> Kind {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if t.isEmpty { return .none }
         if ENS.looksLikeName(t) { return t.count > 4 && !t.contains(" ") ? .ens : .invalid }
-        // NEAR accounts are lowercase; accept "Alice.near" as alice.near (normalized() saves it lowercased).
-        let found: ChainKind? = Chain.kind(of: t) ?? (Chain.kind(of: t.lowercased()) == .near ? .near : nil)
-        guard let k = found else { return .invalid }
+        guard let k = Chain.kind(of: t) else { return .invalid }
         switch k {
         case .evm: return .evm
         case .solana: return .solana
-        case .near: return .near
         }
     }
     static func valid(_ raw: String) -> Bool {
-        switch kind(raw) { case .evm, .ens, .solana, .near: true; default: false }
+        switch kind(raw) { case .evm, .ens, .solana: true; default: false }
     }
-    /// What gets saved: trimmed, and lowercased for ENS names and NEAR accounts (both are lowercase only).
+    /// What gets saved: trimmed, and lowercased for ENS names (lowercase only).
     static func normalized(_ raw: String) -> String {
         let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        switch kind(t) { case .ens, .near: return t.lowercased(); default: return t }
+        switch kind(t) { case .ens: return t.lowercased(); default: return t }
     }
 }
 
@@ -289,7 +285,6 @@ struct PayTransfer: View {
         case .ens: return ("ENS name", Theme.muted, "at")
         case .evm: return ("New address, double-check it", Theme.amber, "exclamationmark.triangle")
         case .solana: return ("Solana address, new", Theme.amber, "exclamationmark.triangle")
-        case .near: return ("NEAR account, new", Theme.amber, "exclamationmark.triangle")
         case .invalid: return ("Enter an address, an ENS name or a saved payee", Theme.red, "xmark.circle")
         }
     }

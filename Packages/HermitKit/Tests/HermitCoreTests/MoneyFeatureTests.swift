@@ -64,7 +64,7 @@ final class MoneyFeatureTests: XCTestCase {
         XCTAssertEqual(rows.map(\.address), [a1, a2, a1])
         XCTAssertEqual(rows.map(\.amount), ["25.5", "1000", ""], "a row without an amount is kept, to be shown as invalid")
         XCTAssertEqual(rows.map(\.line), [2, 3, 5])
-        XCTAssertEqual(RecipientTable.parse("\(a1) .5\nalice.near 2").map(\.amount), ["0.5", "2"])
+        XCTAssertEqual(RecipientTable.parse("\(a1) .5\nalice.eth 2").map(\.amount), ["0.5", "2"])
         XCTAssertTrue(RecipientTable.looksLikeAddress("7EcDhSYGxXyscszYEp35KHN8vvw3svAuLKTzXwCFLtV"))
     }
 
@@ -245,7 +245,7 @@ final class MoneyFeatureTests: XCTestCase {
         for await e in stream { if case .text(let s) = e { text += s } }
         XCTAssertTrue(text.hasSuffix("Nothing was prepared: The assistant can't send tokens without a price. Open Send yourself."), text)
         XCTAssertTrue(ToolChat.claimsPrepared("I’ve prepared a deposit of 50 USDC."))
-        XCTAssertFalse(ToolChat.claimsPrepared("About 5.524 NEAR ($19.99). That's just the quote; nothing is prepared for review."))
+        XCTAssertFalse(ToolChat.claimsPrepared("About 0.11 SOL ($19.99). That's just the quote; nothing is prepared for review."))
         XCTAssertFalse(ToolChat.claimsPrepared("It isn't ready for approval until you pick a network."))
         XCTAssertTrue(ToolChat.claimsPrepared("That's the quote. The swap is prepared for review."))
         XCTAssertEqual(ToolGuard.adjusted("prepare_withdraw", argumentsJSON: #"{"symbol": "USDC", "chain": "ethereum"}"#, userText: "withdraw my USDC from Aave"),

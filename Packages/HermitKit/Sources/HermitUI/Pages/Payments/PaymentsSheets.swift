@@ -134,7 +134,7 @@ struct PayScheduleSheet: View {
                 .payInputBox()
             }
             PayField(label: "Address or ENS") {
-                TextField("0x…, name.eth, Solana or NEAR", text: $f.addr).textFieldStyle(.plain)
+                TextField("0x…, name.eth or Solana", text: $f.addr).textFieldStyle(.plain)
                     .font(.system(size: 13, design: .monospaced)).autocorrectionDisabled().payInputBox()
             }
             if !f.addr.isEmpty && !PayAddress.valid(f.addr) {
@@ -267,7 +267,7 @@ struct PayeeSheet: View {
                 TextField("e.g. Landlord", text: $p.name).textFieldStyle(.plain).font(.system(size: 14)).payInputBox()
             }
             PayField(label: "Address or ENS") {
-                TextField("0x…, name.eth, Solana or NEAR", text: $p.addr).textFieldStyle(.plain)
+                TextField("0x…, name.eth or Solana", text: $p.addr).textFieldStyle(.plain)
                     .font(.system(size: 13, design: .monospaced)).autocorrectionDisabled().payInputBox()
             }
             if !p.addr.isEmpty && !PayAddress.valid(p.addr) {

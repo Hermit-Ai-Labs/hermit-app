@@ -1,6 +1,6 @@
 # Hermit Privacy Policy
 
-_Last updated November 13, 2026_
+_Last updated December 5, 2026_
 
 > **In short:** Hermit has no account and no server that stores your data. Your chats, memory, files and wallet keys stay on your device. We don't track you, sell anything about you, or show ads. Your use of Hermit is also covered by our [Terms](https://hermit.my/terms).
 
@@ -19,14 +19,9 @@ Hermit connects only to do what you ask. It sends no personal information beyond
 - **Downloading the AI model** from Hugging Face.
 - **Prices and market data** from public sources such as Hyperliquid, CoinGecko and DefiLlama, and coin and company logos from public image sources.
 - **Wallet balances and transactions** through public blockchain nodes (RPCs). A transaction you approve is broadcast to its blockchain, where it is public by nature, as with any wallet.
-- **Private Cloud, if you use it.** It is optional and off unless you turn it on or pick it. Your message and the chat's context are then sent to NEAR AI Cloud (cloud-api.near.ai), which runs the model inside a hardware-secured enclave (Intel TDX with NVIDIA confidential GPUs). Before anything is sent, the app verifies the enclave's attestation on your device; for the GPU check it sends only the GPU's attestation evidence, never your message or key, to NVIDIA's attestation service. Hermit doesn't store these chats. A shared key built into the app is used by default, with a small daily limit counted on your device; you can add your own NEAR AI key, which is stored in your device's Keychain.
-- **Swaps and bridges through Relay** (relay.link), which the Swap screen asks alongside NEAR Intents for a better price. It gets the same details: tokens, amount and your addresses.
-- **NEAR staking and Hermit Guard.** Staking, unstaking and Hermit Guard vaults are transactions on NEAR mainnet that you approve. Hermit Guard is a public smart contract (hermit-guard.near): the rules, payments and receipts you put in it, including a reason you type, are public on the blockchain. A small helper we run calls standing orders when they're due; it only sees what is already public on chain.
-- **Hermit Black Box**, if you turn it on. If you turn it on, each AI move you approve writes a salted hash, a short kind such as swap and the model id to hermit-blackbox.near on NEAR mainnet. That is public. Your chat, amounts and addresses are not sent, and the text behind each hash stays on your device. Hermit also reads the contract to check the model you run against its published hashes.
-- **Hermit AI insurance**, if you use it. Buying cover and filing claims are transactions on NEAR mainnet that you approve. Payments and claims on hermit-insurance.near are public, including the evidence text you choose to file with a claim and the reasons the reviewer and Hermit write.
+- **Swaps and bridges through Relay** (relay.link). To get a quote or make a swap, Hermit sends the token pair, the amount and your addresses. Nothing moves until you approve the swap with Face ID, Touch ID or your passcode.
 - **Trading on Hyperliquid**, if you use it. Orders, deposits and withdrawals you approve are signed on your device and sent to Hyperliquid with your address.
 - **Websites you open in the in-app browser**, and the apps you connect your wallet to there. They see your public address once you connect.
-- **Swaps through NEAR Intents** (the 1Click API at 1click.chaindefuser.com). To get a quote or make a swap, Hermit sends the token pair, the amount, and your refund and receiving addresses. Nothing moves until you approve the swap with Face ID, Touch ID or your passcode. You can also pick NEAR Intents' confidential swap option.
 
 Spending limits you set are kept and checked on your device.
 

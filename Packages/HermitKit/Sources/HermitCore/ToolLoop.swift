@@ -546,7 +546,7 @@ public actor ToolChat {
         text.lowercased().range(of: #"\b(send|transfer|swap|bridge|trade|deposit|withdrawal|payment|multisend|batch send)s?\b"#, options: .regularExpression) != nil
     }
 
-    /// "swap 20 USDC to NEAR", "bridge my USDC to Arbitrum": an instruction, not a question about a price.
+    /// "swap 20 USDC to SOL", "bridge my USDC to Arbitrum": an instruction, not a question about a price.
     public static func asksToSwap(_ text: String) -> Bool {
         let t = text.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
         guard t.range(of: #"^(please\s+|can you\s+|could you\s+)?(swap|bridge|convert|exchange|trade)\b"#, options: .regularExpression) != nil
@@ -592,7 +592,7 @@ public actor ToolChat {
     /// "the sends went through", "your swap is done", "has been sent": a claim that money moved. Bare passives ("was
     /// sent", "was executed") and "it's done" are not claims on their own: history, file summaries and how-to answers
     /// use them all the time. In a message about moving money (`inMoneyMessage`) they count again: there "10 USDC was
-    /// sent to alice.near" is a claim about this move.
+    /// sent to bob.eth" is a claim about this move.
     public static func claimsDone(_ text: String, inMoneyMessage: Bool = false) -> Bool {
         let t = text.lowercased()
         var patterns = [#"\b(went|gone) through\b"#, #"\b(has|have|had) been (sent|transferred|swapped|deposited|withdrawn|executed|completed|filled)\b"#,

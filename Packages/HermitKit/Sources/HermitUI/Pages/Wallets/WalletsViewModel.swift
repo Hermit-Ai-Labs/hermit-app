@@ -382,8 +382,7 @@ final class WalletsViewModel {
     }
     /// Your own wallet that owns this address, if any.
     func ownWallet(for address: String) -> WalletAccount? {
-        wallets.first { $0.evmAddress?.caseInsensitiveCompare(address) == .orderedSame || $0.solanaAddress == address
-            || ($0.record.nearAccount != nil && $0.record.nearAccount == address.lowercased()) }
+        wallets.first { $0.evmAddress?.caseInsensitiveCompare(address) == .orderedSame || $0.solanaAddress == address }
     }
 
     // MARK: Wallets

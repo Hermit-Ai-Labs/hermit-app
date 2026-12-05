@@ -47,7 +47,7 @@ enum TradeAmount {
 enum TxText {
     static func looksLikeHash(_ s: String) -> Bool {
         if s.hasPrefix("0x") { return s.count > 10 && s.dropFirst(2).allSatisfy(\.isHexDigit) }
-        // Solana signatures and NEAR hashes: base58, no spaces.
+        // Solana signatures: base58, no spaces.
         let base58 = Set("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz")
         return (32...90).contains(s.count) && s.allSatisfy { base58.contains($0) }
     }

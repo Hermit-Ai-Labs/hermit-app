@@ -85,10 +85,6 @@ public struct RootView: View {
             Task { @MainActor in try? await Task.sleep(for: .seconds(1.2)); DebugLaunch.applyRoot(model) }
             #endif
         }
-        // A NEAR Intents swap's live status, opened right after its deposit is approved (or from Wallets).
-        .sheet(item: Bindable(IntentsActivity.shared).focus) { f in
-            IntentsStatusSheet(depositAddress: f.id).environment(model).tint(Theme.text)
-        }
         #if os(iOS)
         // First launch on mobile data: one question before 2.3 GB goes over it. Shown once the name is in.
         .alert("Download Hermit's AI now?", isPresented: Binding(

@@ -8,7 +8,7 @@ import HermitCore
 
 /// Turns a file the user attached into text for the model, on this device: CSV, text, Markdown and JSON as they are,
 /// spreadsheets (.xlsx) cell by cell, PDFs through PDFKit (scanned pages through Vision), and images through Vision's
-/// text recognition. Nothing is uploaded; the text goes into the prompt, and leaves the device only in Private Cloud
+/// text recognition. Nothing is uploaded; the text goes into the prompt
 /// mode, like anything else typed in chat. Address and amount rows are kept from the whole file for batch sends.
 enum AttachmentReader {
     static let imageExtensions: Set<String> = ["png", "jpg", "jpeg", "heic", "heif", "gif", "tif", "tiff", "bmp", "webp"]

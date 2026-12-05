@@ -27,9 +27,9 @@ public struct GenerationStats: Sendable, CustomStringConvertible {
     }
 }
 
-/// Hermit running on the on-device model, with the same tools as Private Cloud. Loads the model once and keeps it
+/// Hermit running on the on-device model, with Hermit's tools. Loads the model once and keeps it
 /// warm, keeps the conversation (and its KV cache) until New chat, and streams text as it is generated.
-/// The model can call Hermit's tools (prices, balances, maths, NEAR Intents quotes, and preparing trades, swaps and
+/// The model can call Hermit's tools (prices, balances, maths, swap quotes, and preparing trades, swaps and
 /// sends); the loop lives in `ToolChat`, the tools in the app's toolbox. Cancelling the reply stops generation.
 public final class LocalAgent: Agent, @unchecked Sendable {
     /// The prompt the model gets: Hermit 1.2's trained agent prompt (hermit_fmt.SYSTEM_AGENT).

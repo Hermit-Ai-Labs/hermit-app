@@ -13,7 +13,6 @@ public enum ChainWords {
         ("monad", ["monad"]),
         ("robinhood", ["robinhood"]),
         ("solana", ["solana", "sol", "spl"]),
-        ("near", ["near"]),
     ]
 
     /// The chain id a free-text chain argument means ("Base", "bsc", "Arbitrum One"), or nil.
@@ -134,7 +133,7 @@ public enum RecipientTable {
         if let i = named.firstIndex(where: { $0.range(of: #"\bamounts?\b"#, options: .regularExpression) != nil }) { return i }
         return named.firstIndex { c in
             c.range(of: #"\b(amt|value|qty|quantity|total|sum|payment|payout|salary)\b"#, options: .regularExpression) != nil
-                || c.range(of: #"^(pay|usd|usdc|usdt|usdt0|dai|eth|sol|near|tokens?)( \(.*\))?$"#, options: .regularExpression) != nil
+                || c.range(of: #"^(pay|usd|usdc|usdt|usdt0|dai|eth|sol|tokens?)( \(.*\))?$"#, options: .regularExpression) != nil
         }
     }
 
@@ -170,12 +169,12 @@ public enum RecipientTable {
         return (cells.map { $0.trimmingCharacters(in: CharacterSet(charactersIn: " '`")) }, true)
     }
 
-    /// 0x + 40 hex, a base58 Solana key, or a NEAR account ("alice.near", 64-hex implicit). ENS names too ("bob.eth").
+    /// 0x + 40 hex, a base58 Solana key, or a 64-hex key. ENS names too ("bob.eth").
     public static func looksLikeAddress(_ s: String) -> Bool {
         if s.range(of: #"^0x[0-9a-fA-F]{40}$"#, options: .regularExpression) != nil { return true }
         if s.range(of: #"^[1-9A-HJ-NP-Za-km-z]{32,44}$"#, options: .regularExpression) != nil { return true }
         if s.range(of: #"^[0-9a-f]{64}$"#, options: .regularExpression) != nil { return true }
-        if s.range(of: #"^[a-z0-9_\-]+(\.[a-z0-9_\-]+)*\.(near|eth)$"#, options: .regularExpression) != nil { return true }
+        if s.range(of: #"^[a-z0-9_\-]+(\.[a-z0-9_\-]+)*\.eth$"#, options: .regularExpression) != nil { return true }
         return false
     }
 

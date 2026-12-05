@@ -16,8 +16,8 @@ public struct PolicyVerdict: Sendable, Equatable {
     public var summary: String { blocks.first ?? warnings.first ?? passed.first ?? "" }
 }
 
-/// The spending policy for every move that leaves the wallet (sends, swaps, NEAR Intents deposits):
-/// - a rolling 24-hour dollar limit (`SpendLimit`), now priced for any token 1Click quotes, not only stablecoins;
+/// The spending policy for every move that leaves the wallet (sends, swaps):
+/// - a rolling 24-hour dollar limit (`SpendLimit`), priced for any token with a quote, not only stablecoins;
 /// - a warning the first time money goes to an address this device has never paid;
 /// - stricter rules when the assistant prepared it: a per-move cap, no unpriced tokens, and swap output only to the
 ///   user's own addresses (a prompt-injected "send it to 0xabc" is refused before any sheet opens).

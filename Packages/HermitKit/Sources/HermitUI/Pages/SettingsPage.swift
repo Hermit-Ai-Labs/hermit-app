@@ -14,7 +14,7 @@ struct SettingsPage: View {
     @AppStorage("home.showToday") private var showToday = true
 
     var body: some View {
-        Page(title: "Settings", tabs: [("profile", "Profile"), ("safety", "Safety"), ("memory", "Memory"), ("models", "Models"), ("cloud", "Cloud"), ("sites", "Sites"), ("home", "Home")], tab: $tab) { t in
+        Page(title: "Settings", tabs: [("profile", "Profile"), ("safety", "Safety"), ("memory", "Memory"), ("models", "Models"), ("sites", "Sites"), ("home", "Home")], tab: $tab) { t in
             switch t {
             case "profile": ProfileSettings()
             case "safety": safety
@@ -23,16 +23,14 @@ struct SettingsPage: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Hermit runs on this device. Nothing you type leaves it.").font(.system(size: 13)).foregroundStyle(Theme.muted)
                     ModelSheet(embedded: true)
-                    ModelRegistryRow()
                 }
-            case "cloud": CloudSettings()
             case "sites": ConnectedSitesSettings()
             case "home": home
             default: ProfileSettings()
             }
         }
         .onAppear {
-            if let r = model.tabRequest, ["profile", "safety", "memory", "models", "cloud", "sites", "home"].contains(r) { tab = r; model.tabRequest = nil }
+            if let r = model.tabRequest, ["profile", "safety", "memory", "models", "sites", "home"].contains(r) { tab = r; model.tabRequest = nil }
         }
     }
 
@@ -50,12 +48,6 @@ struct SettingsPage: View {
                 Text("Always on").font(.system(size: 12.5)).foregroundStyle(Theme.hint)
             }
             Hairline()
-            if let w = WalletsViewModel.shared.service.wallets.first(where: { $0.nearAccount != nil }) {
-                Hairline().padding(.bottom, 16)
-                OnChainSafetyCards(vm: WalletsViewModel.shared, wallet: WalletAccount(record: w))
-                    .padding(.bottom, 8)
-                InsuranceSection()
-            }
             NoteBox(symbol: "checkmark.shield", text: "Every send, swap and trade asks for \(Device.bio). Hermit stops at \(MoneyFmt.usd(Double(daily))) a day, counting every move it can price.")
                 .padding(.top, 18)
                 .contentTransition(.opacity)

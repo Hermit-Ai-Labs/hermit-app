@@ -5,7 +5,7 @@ import HermitWallet
 // Payments: the payees you save and the payments you schedule, kept on this device. Nothing here moves money
 // itself: Pay now and Transfer open the wallet's Send filled in, which reviews, scans and asks for Face ID.
 
-/// Someone you pay: a name and where the money goes (an address, an ENS name or a NEAR account).
+/// Someone you pay: a name and where the money goes (an address or an ENS name).
 struct Payee: Identifiable, Hashable, Codable {
     var id = UUID()
     var name: String
@@ -91,7 +91,7 @@ enum PaymentsData {
     static let apiCategories = ["All", "AI", "Search", "Data", "Crypto"]
 
     /// What Payments can send. The network follows the address and the token (see `payChain`).
-    static let tokens = ["USDC", "USDT", "ETH", "SOL", "NEAR"]
+    static let tokens = ["USDC", "USDT", "ETH", "SOL"]
     /// Counted in dollars in the next-7-days chart.
     static let usdTokens: Set<String> = ["USDC", "USDT"]
 
@@ -148,7 +148,7 @@ final class PaymentsStore {
         }
     }
 
-    /// True when a payment in another token (ETH, SOL, NEAR) falls in the next 7 days, so the chart leaves it out.
+    /// True when a payment in another token (ETH, SOL) falls in the next 7 days, so the chart leaves it out.
     var next7LeavesOut: Bool {
         schedule.contains { p in
             !PaymentsData.usdTokens.contains(p.token) && (p.due || !p.dates(from: CalendarData.day(0), to: CalendarData.day(7)).isEmpty)

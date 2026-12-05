@@ -268,7 +268,7 @@ struct WalletSendSheet: View {
     private func pick(_ w: SavedAddress) {
         if w.hold { model.toast("This address unlocks 24 hours after it was saved"); return }
         address = w.address
-        if w.kind != chain.kind { chain = w.kind == .solana ? .solanaDevnet : w.kind == .near ? .near : Chain.defaultSend }
+        if w.kind != chain.kind { chain = w.kind == .solana ? .solanaDevnet : Chain.defaultSend }
     }
 
     private func review() {
@@ -291,12 +291,12 @@ struct WalletSendSheet: View {
     // MARK: Add address
 
     private var addAddress: some View {
-        let probe: Chain = newKind == .evm ? .ethereum : newKind == .near ? .near : .solana
+        let probe: Chain = newKind == .evm ? .ethereum : .solana
         let ok = !newLabel.trimmingCharacters(in: .whitespaces).isEmpty && EVMOrSolana.valid(newAddress, kind: newKind)
         return SheetChrome(title: "Save an address", onBack: { withAnimation(.smooth) { adding = false } }) {
             FormField(label: "Label") { BoxedTextField(placeholder: "e.g. Coinbase deposit", text: $newLabel) }
-            FormField(label: "Type") { Segmented(options: [(ChainKind.evm, "EVM networks"), (.solana, "Solana"), (.near, "NEAR")], selection: $newKind) }
-            FormField(label: "Address") { BoxedTextField(placeholder: newKind == .evm ? "0x…" : newKind == .near ? "alice.near" : "Solana address", text: $newAddress, mono: true) }
+            FormField(label: "Type") { Segmented(options: [(ChainKind.evm, "EVM networks"), (.solana, "Solana")], selection: $newKind) }
+            FormField(label: "Address") { BoxedTextField(placeholder: newKind == .evm ? "0x…" : "Solana address", text: $newAddress, mono: true) }
             if !newAddress.isEmpty && !EVMOrSolana.valid(newAddress, kind: newKind) {
                 Label(Chain.kind(of: newAddress).map { $0 != newKind } == true
                       ? "This looks like a \(Chain.kind(of: newAddress)?.shortName ?? "different") address"
@@ -325,7 +325,6 @@ enum EVMOrSolana {
         switch kind {
         case .evm: return EVMAddress(s) != nil
         case .solana: return SolanaPublicKey(s) != nil
-        case .near: return NearAccount.isValid(s.lowercased())
         }
     }
 }

@@ -209,13 +209,13 @@ final class ToolLoopTests: XCTestCase {
     func testBlockedSwapFollowThroughIsNotPrepared() async {
         final class Blocked: AgentToolbox, @unchecked Sendable {
             func run(_ name: String, arguments: String) async -> ToolOutcome {
-                if name == "get_quote" { return ToolOutcome(content: #"{"amount_out": "5.5 NEAR", "usd_out": 19.9}"#) }
+                if name == "get_quote" { return ToolOutcome(content: #"{"amount_out": "0.11 SOL", "usd_out": 19.9}"#) }
                 return ToolOutcome(content: #"{"status": "blocked", "prepared": false, "reasons": ["Over today's limit for the assistant."], "note": "Nothing was prepared. Tell the user why."}"#)
             }
         }
-        let model = ScriptedModel([call("get_quote", #"{"from_symbol": "USDC", "from_chain": "base", "to_symbol": "NEAR", "amount": 20}"#),
+        let model = ScriptedModel([call("get_quote", #"{"from_symbol": "USDC", "from_chain": "base", "to_symbol": "SOL", "amount": 20}"#),
                                    "Your swap is ready for review."])
-        let t = await ask(newChat(), "swap 20 USDC on Base to NEAR", model, Blocked())
+        let t = await ask(newChat(), "swap 20 USDC on Base to SOL", model, Blocked())
         XCTAssertTrue(t.actions.isEmpty)
         XCTAssertTrue(t.text.hasSuffix("Nothing was prepared: Over today's limit for the assistant."), t.text)
     }
@@ -363,22 +363,22 @@ final class ToolLoopTests: XCTestCase {
         let a = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
         XCTAssertTrue(ToolGuard.userTyped(a, in: "send to \(a.lowercased())."))
         XCTAssertFalse(ToolGuard.userTyped(a, in: "send to \(a)00"))
-        XCTAssertTrue(ToolGuard.userTyped("alice.near", in: "pay alice.near 1 NEAR"))
-        XCTAssertFalse(ToolGuard.userTyped("Alice.near", in: "pay alice.near 1 NEAR"))
+        XCTAssertTrue(ToolGuard.userTyped("alice.eth", in: "pay alice.eth 1 ETH"))
+        XCTAssertFalse(ToolGuard.userTyped("Alice.eth", in: "pay alice.eth 1 ETH"))
         XCTAssertNil(ToolGuard.refusal("get_price", arguments: ["symbol": "BTC"], userText: ""))
         XCTAssertNotNil(ToolGuard.refusal("prepare_send", arguments: ["to_address": a], userText: "send 10 USDC to my friend"))
     }
 
     func testStatusLabels() {
         XCTAssertEqual(ToolStatus.label("get_price", arguments: ["symbol": "hype"]), "Checking the HYPE price")
-        XCTAssertEqual(ToolStatus.label("get_quote", arguments: ["from_symbol": "USDC", "to_symbol": "near", "amount": 20]),
-                       "Getting a NEAR Intents quote for 20 USDC to NEAR")
+        XCTAssertEqual(ToolStatus.label("get_quote", arguments: ["from_symbol": "USDC", "to_symbol": "sol", "amount": 20]),
+                       "Getting a swap quote for 20 USDC to SOL")
     }
 
     func testAsksToSwap() {
-        XCTAssertTrue(ToolChat.asksToSwap("swap 20 USDC on Base to NEAR"))
+        XCTAssertTrue(ToolChat.asksToSwap("swap 20 USDC on Base to SOL"))
         XCTAssertTrue(ToolChat.asksToSwap("Can you bridge my USDC to Arbitrum?"))
-        XCTAssertFalse(ToolChat.asksToSwap("how much NEAR would I get for 20 USDC on Base?"))
+        XCTAssertFalse(ToolChat.asksToSwap("how much SOL would I get for 20 USDC on Base?"))
         XCTAssertFalse(ToolChat.asksToSwap("quote 0.1 ETH to SOL"))
         XCTAssertFalse(ToolChat.asksToSwap("what is a swap?"))
     }

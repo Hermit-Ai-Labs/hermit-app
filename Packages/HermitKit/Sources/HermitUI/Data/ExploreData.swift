@@ -65,7 +65,6 @@ enum ExploreData {
         "Virtuals": "app.virtuals.io",
         "x402": "x402.org",
         "Infinex": "infinex.xyz",
-        "NEAR Intents": "near-intents.org",
         "Rhea Finance": "app.rhea.finance",
         "Meta Pool": "www.metapool.app",
     ]
@@ -116,9 +115,6 @@ enum ExploreData {
         .init(name: "Virtuals", cat: "AI agents", chain: "Base", desc: "AI agent launchpad"),
         .init(name: "x402", cat: "AI agents", chain: "Base", isNew: true, desc: "Agent payments"),
         .init(name: "Infinex", cat: "Wallet", chain: "20+ chains", isNew: true, desc: "Passkey wallet app"),
-        .init(name: "NEAR Intents", cat: "DEX", chain: "NEAR", desc: "Cross-chain swaps", llama: "near-intents"),
-        .init(name: "Rhea Finance", cat: "DEX", chain: "NEAR", desc: "NEAR swaps and lending", llama: "parent#rhea-finance"),
-        .init(name: "Meta Pool", cat: "Staking", chain: "NEAR", desc: "NEAR liquid staking", llama: "parent#meta-pool"),
     ]
 }
 

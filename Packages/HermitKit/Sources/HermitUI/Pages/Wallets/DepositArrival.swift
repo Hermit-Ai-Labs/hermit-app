@@ -10,7 +10,7 @@ struct DepositArrival: Equatable {
 }
 
 /// Watches one wallet for incoming money, fast: every second it reads only the networks the Receive screen shows
-/// (Solana, NEAR, or the EVM networks), every balance in parallel, compares each with the last reading, and reports
+/// (Solana or the EVM networks), every balance in parallel, compares each with the last reading, and reports
 /// any increase, however small. A balance the first round couldn't read is compared with `known` (the last full wallet
 /// refresh) instead, so a deposit that lands while a network is throttled still shows. A network that fails is skipped
 /// for a few rounds (2, 4, 8, then 16) rather than read every second. Base is read from its Flashblocks preconf RPC
@@ -20,7 +20,6 @@ enum DepositWatcher {
     static func chains(_ family: FundSheet.Family) -> [Chain] {
         switch family {
         case .solana: [.solana]
-        case .near: [.near]
         case .evm: Chain.evmMainnets.filter { $0.id != "robinhood" }
         }
     }

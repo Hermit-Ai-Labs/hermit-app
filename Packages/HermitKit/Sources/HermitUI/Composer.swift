@@ -34,7 +34,6 @@ struct Composer: View {
     #endif
     @State private var showModels = false
     @FocusState private var focused: Bool
-    @AppStorage(ChatMode.key) private var chatMode = ChatMode.device.rawValue
 
     /// Commands that do something real today.
     static let commands: [(String, String)] = [("/remember", "Save something to long-term memory")]
@@ -47,7 +46,7 @@ struct Composer: View {
     var body: some View {
         VStack(spacing: 0) {
             if onSend == nil && !model.inChat && projectPicker {
-                if chatMode == ChatMode.cloud.rawValue { CloudPrompt().padding(.bottom, 14) } else { ModelPrompt().padding(.bottom, 14) }
+                ModelPrompt().padding(.bottom, 14)
             }
             box
             if projectPicker, let p = model.project(model.chatProject) {
@@ -135,7 +134,14 @@ struct Composer: View {
                 if let label, !label.isEmpty {
                     Text(label).font(.system(size: 12.5)).foregroundStyle(Theme.hint).lineLimit(1).padding(.trailing, 6)
                 } else if label == nil {
-                    ModeMenu { showModels = true }
+                    Button { showModels = true } label: {
+                        Text(model.models.label).lineLimit(1)
+                            .contentTransition(.numericText()).animation(.snappy, value: model.models.label)
+                            .font(.system(size: 12.5)).foregroundStyle(Theme.faint)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain).fixedSize().padding(.trailing, 6)
+                    .help("On-device models")
                 }
                 sendButton
             }

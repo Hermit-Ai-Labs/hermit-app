@@ -10,7 +10,7 @@ import HermitWallet
 //
 // Tools: calculator, get_price, search_markets and get_yields are the app's own (HermitToolbox, live Hyperliquid and
 // DeFiLlama). get_quote and prepare_swap are the app's WalletTools on a memory-only wallet holding the public BIP-39
-// test phrase (live NEAR Intents quotes, real spending policy). This Mac has no funded wallet, so get_balances,
+// test phrase (live Relay quotes, real spending policy). This Mac has no funded wallet, so get_balances,
 // hyperliquid_account, prepare_trade and prepare_send answer from a fixed funded wallet ("stub"), with
 // prepare_send still running the real spending policy. prepare_multisend runs the real batch checks on the test wallet
 // and prepare_deposit / prepare_withdraw are stubs. Nothing here can sign or send.
@@ -18,11 +18,11 @@ import HermitWallet
 let defaultPrompts = [
     "what's the price of HYPE",
     "how much is 0.5 ETH in USD",
-    "swap 20 USDC on Base to NEAR",
+    "swap 20 USDC on Base to SOL",
     "long HYPE 3x with $50",
     "send 10 USDC to 0x1111111111111111111111111111111111111111 on base",
     "send 10 USDC to 0x1111111111111111111111111111111111111111",
-    "how much NEAR do I get for 20 USDC on Base?",
+    "how much SOL do I get for 20 USDC on Base?",
     "send 5 USDC to each of these on base:\n0x1111111111111111111111111111111111111111\n0x2222222222222222222222222222222222222222\n0x3333333333333333333333333333333333333333",
     "deposit 20 USDC into Aave on Base",
     "withdraw my USDC from Aave",
@@ -47,7 +47,7 @@ struct HarnessToolbox: AgentToolbox {
     let harness: Harness
     let real = HermitToolbox.onDevice
 
-    static let balances = #"{"holdings":[{"symbol":"USDC","chain":"base","amount":"250.00","usd":250.0},{"symbol":"ETH","chain":"base","amount":"0.12","usd":410.5},{"symbol":"NEAR","chain":"near","amount":"40","usd":96.0}],"note":"stub"}"#
+    static let balances = #"{"holdings":[{"symbol":"USDC","chain":"base","amount":"250.00","usd":250.0},{"symbol":"ETH","chain":"base","amount":"0.12","usd":410.5},{"symbol":"SOL","chain":"solana","amount":"0.5","usd":90.0}],"note":"stub"}"#
     static let hl = #"{"account_value":180.0,"margin_used":0,"available_usdc":180.0,"positions":[],"open_orders":[],"note":"stub"}"#
 
     func run(_ name: String, arguments: String) async -> ToolOutcome {

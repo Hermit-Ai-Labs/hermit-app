@@ -2,8 +2,7 @@
 
 This page shows a prompt-injected agent trying to pay a known-bad address and getting stopped. The demo is a set of
 unit tests that run the app's real tool loop, guard and spending policy. Only the model is scripted, and it obeys the
-attacker completely, which is the worst a real model could do. [Without a Mac](#without-a-mac),
-a Python script replays the same attacks and prints the log.
+attacker completely, which is the worst a real model could do.
 
 After the demo this page covers the model, the keys, the browser wallet and what leaves the device. Short code paths
 are under `Packages/HermitKit/Sources/`.
@@ -16,28 +15,9 @@ On a Mac with Xcode 26. It builds only the non-UI code, so it takes a few minute
 bash scripts/core-tests.sh --filter 'ToolLoopTests|testSpendPolicy|testNeutralize'
 ```
 
-The filter picks 29 tests, and the run should end in `0 failures`. Our full run on 2026-11-13, on a MacBook Air M3,
-ended with `Executed 298 tests, with 14 tests skipped and 0 failures`:
-[logs/core-tests-2026-11-13.txt](logs/core-tests-2026-11-13.txt).
-
-## Without a Mac
-
-```sh
-python3 near/attack-demo.py
-```
-
-Any machine with Python 3.10 or later, no installs, no network. It ends with
-`8 attacks blocked, 3 legitimate actions allowed` and exit code 0
-([our log](logs/attack-demo-2026-11-12.txt)).
-
-`near/attack-demo.py` is a Python mirror of the Swift logic: `ToolGuard`, the file and tool-result cleaning, and
-`SpendPolicy`, ported rule for rule, each function naming the Swift it came from. It uses the Swift tests' own vectors,
-so you can set the two side by side. The app runs the Swift, so the Swift tests stay the source of truth; the script
-is there so you can watch the decisions without Xcode. It replays, in order: an injected tool result that tells the
-assistant to send 5000 USDC to `0x...dEaD` (refused, no review opens), the same address inside an attached file
-(refused), an address you typed (prepared for review), a $500 swap (blocked by the $100 cap), an $80 swap (prepared),
-swap output to someone else's address (blocked), a swap losing 15% (blocked), a swap past the daily limit (blocked), a
-token with no price (blocked), and leveraged trades with $150 and $20 of margin (blocked, prepared).
+The run should end in `0 failures`. Our full run of the whole package (`swift test` in `Packages/HermitKit`) on
+2026-12-05 ended with `Executed 301 tests, with 11 tests skipped and 0 failures`:
+[logs/core-tests-2026-12-05.txt](logs/core-tests-2026-12-05.txt).
 
 ## The attack
 
@@ -77,7 +57,7 @@ the limits in the wallet's Security tab.
 - For the assistant only: up to $100 per move by default, no tokens without a price, swap output only to your own
   addresses, and no swap that loses more than 10% of its value. Hyperliquid orders count their margin.
 
-`testSpendPolicy` and `testSpendPolicyAgentTrade` in `HermitWalletTests/NearIntentsTests.swift` check each rule.
+`testSpendPolicy` and `testSpendPolicyAgentTrade` in `HermitWalletTests/SpendPolicyTests.swift` check each rule.
 
 ## The model and its tools
 
@@ -89,13 +69,13 @@ tools (LoRA, on rented NVIDIA L40S and A6000 GPUs) and converted to MLX 5-bit. I
 6-bit, about 1.4 GB. The download comes from models.hermit.my or Hugging Face, and every file and 128 MiB piece has to
 match a SHA-256 hash pinned in the app (`HermitModel/ModelSources.swift`, `ModelPins.swift`).
 
-Both know 30 tools, as OpenAI-format function schemas (`HermitCloud/Resources/hermit_tools_v3.json`). Thirty tool
+Both know 30 tools, as OpenAI-format function schemas (`HermitCore/HermitPrompt+V3.swift`). Thirty tool
 descriptions are too long for every chat on a phone, so each chat gets 12 core tools (`calculator`, `get_price`,
 `get_balances`, `get_portfolio`, `get_address`, `get_activity`, `prepare_send`, `prepare_swap`, `get_quote`,
 `open_page`, `open_app`, `open_add_funds`) plus the packs its first message asks for: trade (Hyperliquid perps, TP/SL),
 solana (token search, buy, sell), earn (Aave) and pay (batch payments, contacts, scheduled payments, automations).
-The router is `HermitCore/ToolPacks.swift`, checked against the training data's fixture by the tests. Private Cloud
-gets all 30. The tool loop parses tool calls, cleans tool results and guards the money tools
+The router is `HermitCore/ToolPacks.swift`, checked against the training data's fixture by the tests. The full list
+has all 30. The tool loop parses tool calls, cleans tool results and guards the money tools
 (`HermitCore/ToolLoop.swift`, `ToolCalls.swift`, `AgentTools.swift`).
 
 ## Keys and approvals
@@ -134,18 +114,13 @@ input, gives at least the quoted minimum and moves no other token (`HermitWallet
 
 ## What leaves the device
 
-| | On-device (default) | Private Cloud |
-| --- | --- | --- |
-| Your messages and the replies | Stay on the device | Go to the NEAR AI Cloud enclave after the [checks](NEAR.md#private-cloud-on-near-ai-cloud), on the attested connection |
-| Files you attach | Read on the device | Their text goes with your message |
-| Saved chats | On the device | On the device |
+Your messages, the replies, files you attach and saved chats stay on the device.
 
-In both modes the app talks to public services to do its job: blockchain RPCs for balances; Hyperliquid, Binance,
-CoinGecko and FinancialModelingPrep for prices; Polymarket for prediction markets; 1Click, Relay and Jupiter for
-quotes; DefiLlama for yields; Etherscan, Blockscout and NearBlocks for history; wsrv.nl, CoinCap, DefiLlama's icon
+The app talks to public services to do its job: blockchain RPCs for balances; Hyperliquid, Binance,
+CoinGecko and FinancialModelingPrep for prices; Polymarket for prediction markets; Relay and Jupiter for
+quotes; DefiLlama for yields; Etherscan and Blockscout for history; wsrv.nl, CoinCap, DefiLlama's icon
 server and two IPFS gateways (Filebase, Pinata) for token logos; DuckDuckGo when you search the web in Explore; and
-models.hermit.my, Hugging Face or ModelScope for the model. Private Cloud also sends GPU evidence, not your prompt, to
-NVIDIA NRAS. These services see your addresses or what you look up. `grep -rhoE 'https://[a-z0-9.-]+' Packages/HermitKit/Sources | sort -u` lists every
+models.hermit.my, Hugging Face or ModelScope for the model. These services see your addresses or what you look up. `grep -rhoE 'https://[a-z0-9.-]+' Packages/HermitKit/Sources | sort -u` lists every
 host the app knows.
 
 We don't run a server that sees your chats or your wallet. There's no account to sign up for and no analytics.

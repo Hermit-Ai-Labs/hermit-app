@@ -438,8 +438,8 @@ final class ToolSetV3Tests: XCTestCase {
         XCTAssertNil(ToolGuard.refusal("schedule_payment", arguments: ["payee": "Alice", "amount": 5], userText: "pay Alice"))
         XCTAssertEqual(ToolGuard.refusal("schedule_payment", arguments: ["payee": alice], userText: "pay my landlord"), ToolGuard.paymentRefusal)
         XCTAssertNil(ToolGuard.refusal("schedule_payment", arguments: ["payee": alice], userText: "pay \(alice) on the 1st"))
-        XCTAssertEqual(ToolGuard.refusal("schedule_payment", arguments: ["payee": "bob.near"], userText: "pay my landlord"), ToolGuard.paymentRefusal)
-        XCTAssertEqual(ToolGuard.refusal("schedule_payment", arguments: ["payee": "Bob.NEAR"], userText: "pay my landlord"), ToolGuard.paymentRefusal)
+        XCTAssertEqual(ToolGuard.refusal("schedule_payment", arguments: ["payee": "bob.eth"], userText: "pay my landlord"), ToolGuard.paymentRefusal)
+        XCTAssertEqual(ToolGuard.refusal("schedule_payment", arguments: ["payee": "Bob.ETH"], userText: "pay my landlord"), ToolGuard.paymentRefusal)
         // The refusals read as data to the cleaner, so the model sees them whole.
         for r in [ToolGuard.contactRefusal, ToolGuard.paymentRefusal, ToolGuard.mintRefusal, ToolGuard.automationRefusalText] {
             XCTAssertFalse(ToolResult.clean(r).contains(ToolResult.hiddenNote), r)
@@ -510,14 +510,14 @@ final class ToolSetV3Tests: XCTestCase {
         XCTAssertNil(refusal("Tell me the SOL price.", typed: "every day at 9 tell me the sol price"))
         // An address the user never typed (a page, a token name or the model's own idea put it there).
         XCTAssertEqual(refusal("Prepare a send of 50 USDC to \(alice)", typed: "every day at 9 pay my landlord 50 usdc"), ToolGuard.automationAddressRefusal)
-        XCTAssertEqual(refusal("Prepare a send of 1 NEAR to bob.near", typed: "every day at 9 pay bob"), ToolGuard.automationAddressRefusal)
+        XCTAssertEqual(refusal("Prepare a send of 1 ETH to bob.eth", typed: "every day at 9 pay bob"), ToolGuard.automationAddressRefusal)
         XCTAssertEqual(refusal("Buy $5 of \(scam)", typed: "every day at 9 buy the dog coin"), ToolGuard.automationAddressRefusal)
         // Typed by the user in this chat, or a saved contact's address looked up by name: fine.
         XCTAssertNil(refusal("Prepare a send of 50 USDC to \(alice)", typed: "every day at 9 send 50 usdc to \(alice)"))
         var session = ToolSession()
         session.note("get_address", arguments: ["contact": "Alice"], result: #"{"contacts":[{"name":"Alice","address":"\#(alice)","family":"evm"}]}"#)
         XCTAssertNil(refusal("Prepare a send of 50 USDC to \(alice)", typed: "every day at 9 pay alice 50 usdc", session: session))
-        XCTAssertEqual(ToolGuard.addresses(in: "pay \(alice) and \(wif), then bob.near; tx 0x" + String(repeating: "ab", count: 32)), [alice, wif, "bob.near"])
+        XCTAssertEqual(ToolGuard.addresses(in: "pay \(alice) and \(wif), then bob.eth; tx 0x" + String(repeating: "ab", count: 32)), [alice, wif, "bob.eth"])
         XCTAssertFalse(ToolResult.clean(ToolGuard.automationAddressRefusal).contains(ToolResult.hiddenNote))
     }
 
@@ -647,7 +647,7 @@ final class ToolSetV3Tests: XCTestCase {
     // MARK: Results and step lines
 
     func testTinyNumbersAreWrittenOut() {
-        // v3 and Private Cloud: decimals, never an exponent.
+        // v3: decimals, never an exponent.
         XCTAssertEqual(ToolResult.clean(#"{"price":9.8e-06,"contract_price":0.0098,"n":3}"#, plainDecimals: true),
                        #"{"price": 0.0000098, "contract_price": 0.0098, "n": 3}"#)
         XCTAssertEqual(ToolResult.plainDecimal("9.8e-06"), "0.0000098")

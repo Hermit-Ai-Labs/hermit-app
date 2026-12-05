@@ -3,8 +3,8 @@ import Observation
 import HermitCore
 import HermitWallet
 
-/// One thing that happened to a wallet. Read from the chain (Solana and NEAR history; EVM transfers when an explorer
-/// key is set), or recorded by Hermit when it did the moving (sends, NEAR Intents swaps, Relay moves, Hyperliquid
+/// One thing that happened to a wallet. Read from the chain (Solana history; EVM transfers when an explorer
+/// key is set), or recorded by Hermit when it did the moving (sends, Relay moves, Hyperliquid
 /// deposits, and deposits it watched arrive).
 struct ActivityItem: Identifiable, Hashable, Sendable, Codable {
     enum Kind: String, Codable, Sendable { case received, sent, swap, deposit, contract }
@@ -129,10 +129,9 @@ final class ActivityFeed {
         defer { loading = false }
         let key = Self.etherscanKey
         let jobs: [Job] = wallets.flatMap { w -> [Job] in
-            let wid = w.id.uuidString, sol = w.solanaAddress, near = w.nearAccount ?? "", evm = w.evmAddress
+            let wid = w.id.uuidString, sol = w.solanaAddress, evm = w.evmAddress
             var list: [Job] = []
             if !sol.isEmpty { list.append(("Solana", wid, Chain.solana.id, { try await ChainHistory.solana(address: sol, walletID: wid) })) }
-            if !near.isEmpty { list.append(("NEAR", wid, Chain.near.id, { try await ChainHistory.near(account: near, walletID: wid) })) }
             if let key {
                 for c in Chain.evmMainnets where c.id != "robinhood" {
                     list.append((c.name, wid, c.id, { try await ChainHistory.etherscan(chain: c, address: evm, walletID: wid, key: key) }))
@@ -199,14 +198,6 @@ final class ActivityFeed {
                                         what: "Sent \(e.amount) \(e.symbol) to \(e.label ?? shortAddr(e.recipient))", detail: "From Hermit",
                                         amount: -(Double(e.amount) ?? 0), symbol: e.symbol, date: e.date, tx: e.hash, status: "Confirmed",
                                         link: c.explorerURL(tx: e.hash))
-        }
-        let act = IntentsActivity.shared
-        for s in WalletService.intentsLedger.all {
-            let st = act.state(s.depositAddress)?.status ?? s.status
-            byID["intents-" + s.depositAddress] = ActivityItem(id: "intents-" + s.depositAddress, kind: .swap, chainID: s.fromChainID ?? "near",
-                                                               walletID: s.walletID?.uuidString ?? "", what: (s.external ? "Add funds: " : "Swap ") + "\(s.from) to \(s.to)",
-                                                               detail: "NEAR Intents, to \(s.toPlaceName)", amount: nil, symbol: s.toSymbol ?? "",
-                                                               date: s.created, tx: s.txHash, status: st == .success ? "Confirmed" : st.headline, link: s.explorer)
         }
         for i in ActivityLedger.shared.items {
             if chainItems.contains(where: { $0.id == i.id }) { continue }   // the chain's own record of the same transaction says more
@@ -331,42 +322,6 @@ enum ChainHistory {
                             amount: nil, symbol: "", date: when, tx: sig, status: status, link: link)
     }
 
-    // MARK: NEAR
-
-    /// The last 15 transactions on the account, from nearblocks.io (no key needed).
-    static func near(account: String, walletID: String) async throws -> [ActivityItem] {
-        let chain = Chain.near
-        let d = try await MarketHTTP.data("https://api.nearblocks.io/v1/account/\(account)/txns?per_page=15&page=1")
-        guard let j = try JSONSerialization.jsonObject(with: d) as? [String: Any], let txns = j["txns"] as? [[String: Any]] else { throw MarketError.shape }
-        return txns.compactMap { t -> ActivityItem? in
-            guard let hash = t["transaction_hash"] as? String else { return nil }
-            let ns = Double(t["block_timestamp"] as? String ?? "") ?? (t["block_timestamp"] as? Double) ?? 0
-            let when = Date(timeIntervalSince1970: ns / 1e9)
-            let signer = (t["signer_account_id"] as? String) ?? (t["predecessor_account_id"] as? String) ?? ""
-            let receiver = t["receiver_account_id"] as? String ?? ""
-            let actions = t["actions"] as? [[String: Any]] ?? []
-            let deposit = actions.reduce(0.0) { $0 + (($1["deposit"] as? Double) ?? Double($1["deposit"] as? String ?? "") ?? 0) } / 1e24
-            let ok = ((t["outcomes"] as? [String: Any])?["status"] as? Bool) ?? true
-            let status = ok ? "Confirmed" : "Failed", link = chain.explorerURL(tx: hash)
-            let method = actions.compactMap { $0["method"] as? String }.first
-            if receiver == account, signer != account, deposit > 0 {
-                return ActivityItem(id: hash, kind: .received, chainID: chain.id, walletID: walletID, what: "Received \(MoneyFmt.amount(deposit)) NEAR",
-                                    detail: signer.isEmpty ? "" : "From \(signer)", amount: deposit, symbol: "NEAR", date: when, tx: hash, status: status, link: link)
-            }
-            if signer == account, let m = method {
-                return ActivityItem(id: hash, kind: .contract, chainID: chain.id, walletID: walletID, what: "Called \(m) on \(receiver)",
-                                    detail: deposit > 0 ? "\(MoneyFmt.amount(deposit)) NEAR attached" : "", amount: deposit > 0 ? -deposit : nil,
-                                    symbol: "NEAR", date: when, tx: hash, status: status, link: link)
-            }
-            if signer == account, deposit > 0 {
-                return ActivityItem(id: hash, kind: .sent, chainID: chain.id, walletID: walletID, what: "Sent \(MoneyFmt.amount(deposit)) NEAR to \(receiver)",
-                                    detail: "", amount: -deposit, symbol: "NEAR", date: when, tx: hash, status: status, link: link)
-            }
-            return ActivityItem(id: hash, kind: .contract, chainID: chain.id, walletID: walletID,
-                                what: method.map { "\($0) from \(signer)" } ?? "Transaction with \(signer == account ? receiver : signer)",
-                                detail: "", amount: nil, symbol: "NEAR", date: when, tx: hash, status: status, link: link)
-        }
-    }
 
     // MARK: Ethereum (Blockscout, no key)
 

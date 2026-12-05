@@ -4,8 +4,8 @@
 # The store root holds <model id>/ with the model files and a .hermit-ready marker (see agent-check's main.swift).
 L=~/hermit/.buildlock
 until mkdir "$L" 2>/dev/null; do sleep 5; done
-cd ~/hermit/near-app/scripts/agent-check || { rmdir "$L"; exit 1; }
+cd "$(dirname "$0")/agent-check" || { rmdir "$L"; exit 1; }
 xcodebuild -scheme agent-check -destination 'platform=macOS,arch=arm64' -configuration Release \
-  -derivedDataPath ~/hermit/dd-near build 2>&1 | grep -E "error:|BUILD" | tail -30
+  -derivedDataPath ~/hermit/dd-agent build 2>&1 | grep -E "error:|BUILD" | tail -30
 rmdir "$L"
-~/hermit/dd-near/Build/Products/Release/agent-check "$@"
+~/hermit/dd-agent/Build/Products/Release/agent-check "$@"

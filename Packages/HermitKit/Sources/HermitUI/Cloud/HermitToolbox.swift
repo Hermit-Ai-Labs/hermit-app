@@ -1,16 +1,15 @@
 import Foundation
 import HermitCore
 import HermitWallet
-import HermitCloud
 
-/// Hermit's agent tools (hermit_tools.json) run here on the phone, for the on-device model and for Private Cloud.
-/// Read tools answer with real data (Hyperliquid's public API, this phone's wallets, NEAR Intents, DeFiLlama yields)
+/// Hermit's agent tools (hermit_tools.json) run here on the phone, for the on-device model.
+/// Read tools answer with real data (Hyperliquid's public API, this phone's wallets, Relay quotes, DeFiLlama yields)
 /// or an error, never a guess. Money tools only prepare: they return an action whose tap opens the normal approval
 /// sheet (Face ID), and the spending policy runs first.
 public struct HermitToolbox: AgentToolbox {
     /// Who asked, for the approval sheet's "Asked for by" line.
     public var label: String
-    public init(label: String = "Hermit Private Cloud") { self.label = label }
+    public init(label: String = "Hermit") { self.label = label }
 
     public static let onDevice = HermitToolbox(label: "Hermit on this device")
 
@@ -30,8 +29,8 @@ public struct HermitToolbox: AgentToolbox {
             case "get_price": return json(try await Self.price(args["symbol"] as? String ?? ""))
             case "search_markets": return json(["markets": try await Self.searchMarkets(args["query"] as? String ?? "")])
             case "get_balances", "get_quote", "prepare_swap":
-                // The wallet's own tools: balances include NEAR, quotes come from NEAR Intents (best of Intents and
-                // Relay for prepare_swap), and prepare_swap runs the spending policy and opens the prefilled Swap review.
+                // The wallet's own tools: balances, Relay quotes, and prepare_swap, which runs the spending policy and
+                // opens the prefilled Swap review.
                 return ToolOutcome(content: await WalletsViewModel.shared.tools.call(name, arguments: args))
             case "hyperliquid_account": return json(try await Self.hlAccount())
             case "get_yields":
@@ -347,7 +346,7 @@ public struct HermitToolbox: AgentToolbox {
         #"{"status":"review_opened","kind":"\#(kind)","executed":false,"note":"Waiting for the user to approve with \#(Device.bio)."}"#
     }
 
-    @MainActor static func prepareTrade(_ a: [String: Any], label: String = "Hermit Private Cloud") async throws -> ToolOutcome {
+    @MainActor static func prepareTrade(_ a: [String: Any], label: String = "Hermit") async throws -> ToolOutcome {
         func n(_ k: String) -> Double? { (a[k] as? NSNumber)?.doubleValue }
         guard let coinIn = a["coin"] as? String, let side = a["side"] as? String, let sizeIn = n("size_usd"), let levIn = n("leverage") else {
             throw ToolError("Needs coin, side, size_usd and leverage")

@@ -28,37 +28,27 @@ and plans leave your device.
 
 Hermit's AI **runs locally**. **Nothing leaves your device.**
 
-## What we built: Our own local AI, 30 money tools and 3 live NEAR contracts
+## What we built: Our own local AI and 30 money tools
 
 - **Our own local model.** [Hermit 1.3](https://huggingface.co/aiquantgod/Hermit-1.3-4B-MLX-5bit) is a
   **4B-parameter** model (about 2.8 GB) that runs **locally and offline on both iPhone and Mac**.
   [Hermit 1.3 Lite](https://huggingface.co/aiquantgod/Hermit-1.3-Lite-MLX-6bit) (**1.7B**) runs on smaller iPhones.
   - 1,801 tests with **zero false "done" reports**.
   - 60 attack attempts, **zero requests for a private key** ([results](docs/MODEL-RESULTS.md)).
-- **30 money tools** on EVM chains, Solana, NEAR, Bitcoin and Hyperliquid. Swaps and bridges run through NEAR Intents.
-- **Private Cloud** on NEAR AI Cloud for harder questions. The device checks the server's secure-hardware proof first.
-  Keys are never sent.
-- **3 contracts on NEAR mainnet:**
-  - [`hermit-blackbox.near`](https://nearblocks.io/address/hermit-blackbox.near) records our model hashes and a
-    fingerprint of every AI transaction.
-  - [`hermit-insurance.near`](https://nearblocks.io/address/hermit-insurance.near) covers you against AI mistakes for
-    1 USDC per 30 days.
-  - [`hermit-guard.near`](https://nearblocks.io/address/hermit-guard.near) gives AI agents a spending budget on chain.
+- **30 money tools** on EVM chains, Solana and Hyperliquid. Swaps and bridges run through Relay.
 
 ## Progress: 39 app builds in two weeks, fully open source
 
 - **39 TestFlight builds** (24 iPhone, 15 Mac).
-- **4 models** trained and published, hashes on chain.
-- **298 app tests** passing ([log](docs/logs/core-tests-2026-11-13.txt)).
+- **4 models** trained and published, with pinned hashes.
+- **301 app tests** passing ([log](docs/logs/core-tests-2026-12-05.txt)).
 - **MIT licensed** code and **public training data** ([hermit-training](https://github.com/Hermit-Ai-Labs/hermit-training)).
 
 ## Product: A live agentic wallet on iPhone and Mac today
 
 <p>
-<img src="docs/img/screens/offline.jpg" width="23%" alt="Hermit's home screen on iPhone: your own AI, works offline.">
-<img src="docs/img/screens/swap.jpg" width="23%" alt="A swap review: 5 USDT to 1.37 NEAR via NEAR Intents.">
-<img src="docs/img/screens/approve.jpg" width="23%" alt="The approval sheet, signed only after Face ID.">
-<img src="docs/img/screens/proof.jpg" width="23%" alt="The Private Cloud proof sheet, checked on the phone.">
+<img src="docs/img/screens/offline.jpg" width="30%" alt="Hermit's home screen on iPhone: your own AI, works offline.">
+<img src="docs/img/screens/approve.jpg" width="30%" alt="The approval sheet, signed only after Face ID.">
 </p>
 
 Try it: [Mac](https://hermit.my/dmg) · [iPhone TestFlight](https://testflight.apple.com/join/ed9vUh7d) ·
@@ -71,15 +61,13 @@ Dynamic). Hermit earns from **both**. The app is **free today**.
 
 **Users pay for:**
 
-- A small **swap fee**, through our NEAR Intents partner key.
-- **Private Cloud** above the free tier.
+- A small **swap fee** on swaps and bridges.
 
 **Businesses pay for:**
 
 - The **Hermit SDK**, which runs our local AI and approval flow inside their exchange or fintech app. Priced **per monthly
   active user**.
 - A **custom model** trained on their own tools. Setup fee plus licence.
-- **Black Box, insurance and Guard** for their own AI agents.
 
 ## Team: Founders who have already built and scaled a trading agent
 

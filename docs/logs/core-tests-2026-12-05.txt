@@ -1,31 +1,49 @@
-# bash scripts/core-tests.sh  (MacBook Air M3, macOS 26.5, Xcode 26.6, Swift version 6.3.3; 2026-11-12)
+# swift test in Packages/HermitKit (Mac, 26.5;Xcode 26.6;Swift version 6.3.3; 2026-12-05)
 # Filtered to the XCTest lines; paths shortened to the repo. Nothing else edited.
-Test Suite 'All tests' started at 2026-11-13 00:50:15.856.
-Test Suite 'HermitCoreTestsPackageTests.xctest' started at 2026-11-13 00:50:15.862.
-Test Suite 'BatchAaveTests' started at 2026-11-13 00:50:15.862.
+Test Suite 'All tests' started at 2026-12-05 16:24:54.047.
+Test Suite 'HermitKitPackageTests.xctest' started at 2026-12-05 16:24:54.057.
+Test Suite 'AmountTextTests' started at 2026-12-05 16:24:54.057.
+Test Case '-[HermitUITests.AmountTextTests testCommaGroupsThousandsInADotRegion]' started.
+Test Case '-[HermitUITests.AmountTextTests testCommaGroupsThousandsInADotRegion]' passed (0.001 seconds).
+Test Case '-[HermitUITests.AmountTextTests testCommaIsTheDecimalMarkInACommaRegion]' started.
+Test Case '-[HermitUITests.AmountTextTests testCommaIsTheDecimalMarkInACommaRegion]' passed (0.000 seconds).
+Test Case '-[HermitUITests.AmountTextTests testFractionIsExactAndNeverAboveTheBalance]' started.
+Test Case '-[HermitUITests.AmountTextTests testFractionIsExactAndNeverAboveTheBalance]' passed (0.001 seconds).
+Test Case '-[HermitUITests.AmountTextTests testUnclearTextIsRefused]' started.
+Test Case '-[HermitUITests.AmountTextTests testUnclearTextIsRefused]' passed (0.000 seconds).
+Test Case '-[HermitUITests.AmountTextTests testValueAndCleanAgree]' started.
+Test Case '-[HermitUITests.AmountTextTests testValueAndCleanAgree]' passed (0.000 seconds).
+Test Suite 'AmountTextTests' passed at 2026-12-05 16:24:54.060.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'AutomationDraftTests' started at 2026-12-05 16:24:54.060.
+Test Case '-[HermitUITests.AutomationDraftTests testSchedules]' started.
+Test Case '-[HermitUITests.AutomationDraftTests testSchedules]' passed (0.007 seconds).
+Test Case '-[HermitUITests.AutomationDraftTests testUTF8Prefix]' started.
+Test Case '-[HermitUITests.AutomationDraftTests testUTF8Prefix]' passed (0.000 seconds).
+Test Suite 'AutomationDraftTests' passed at 2026-12-05 16:24:54.067.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'BatchAaveTests' started at 2026-12-05 16:24:54.067.
 Test Case '-[HermitWalletTests.BatchAaveTests testAaveAPY]' started.
-Test Case '-[HermitWalletTests.BatchAaveTests testAaveAPY]' passed (0.002 seconds).
+Test Case '-[HermitWalletTests.BatchAaveTests testAaveAPY]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.BatchAaveTests testAavePoolAddresses]' started.
-Test Case '-[HermitWalletTests.BatchAaveTests testAavePoolAddresses]' passed (0.001 seconds).
+Test Case '-[HermitWalletTests.BatchAaveTests testAavePoolAddresses]' passed (0.002 seconds).
 Test Case '-[HermitWalletTests.BatchAaveTests testApprox]' started.
 Test Case '-[HermitWalletTests.BatchAaveTests testApprox]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.BatchAaveTests testBatchRejectsNonEVM]' started.
-Test Case '-[HermitWalletTests.BatchAaveTests testBatchRejectsNonEVM]' passed (0.029 seconds).
+Test Case '-[HermitWalletTests.BatchAaveTests testBatchLimit]' started.
+Test Case '-[HermitWalletTests.BatchAaveTests testBatchLimit]' passed (0.033 seconds).
 Test Case '-[HermitWalletTests.BatchAaveTests testDailyLimitCountsPricedCoins]' started.
-Test Case '-[HermitWalletTests.BatchAaveTests testDailyLimitCountsPricedCoins]' passed (0.001 seconds).
-Test Case '-[HermitWalletTests.BatchAaveTests testIntentsPriceFallback]' started.
-Test Case '-[HermitWalletTests.BatchAaveTests testIntentsPriceFallback]' passed (0.000 seconds).
+Test Case '-[HermitWalletTests.BatchAaveTests testDailyLimitCountsPricedCoins]' passed (0.003 seconds).
 Test Case '-[HermitWalletTests.BatchAaveTests testLiveBatchPlan]' started.
-Test Case '-[HermitWalletTests.BatchAaveTests testLiveBatchPlan]' skipped (0.000 seconds).
+Test Case '-[HermitWalletTests.BatchAaveTests testLiveBatchPlan]' skipped (0.001 seconds).
 Test Case '-[HermitWalletTests.BatchAaveTests testPendingSendSaysNotToResend]' started.
 Test Case '-[HermitWalletTests.BatchAaveTests testPendingSendSaysNotToResend]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.BatchAaveTests testRateLimitBackoff]' started.
 Test Case '-[HermitWalletTests.BatchAaveTests testRateLimitBackoff]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.BatchAaveTests testReserveDataParse]' started.
 Test Case '-[HermitWalletTests.BatchAaveTests testReserveDataParse]' passed (0.000 seconds).
-Test Suite 'BatchAaveTests' passed at 2026-11-13 00:50:15.897.
-	 Executed 10 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.034 (0.035) seconds
-Test Suite 'CryptoVectorTests' started at 2026-11-13 00:50:15.897.
+Test Suite 'BatchAaveTests' passed at 2026-12-05 16:24:54.106.
+	 Executed 9 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.039 (0.039) seconds
+Test Suite 'CryptoVectorTests' started at 2026-12-05 16:24:54.106.
 Test Case '-[HermitWalletTests.CryptoVectorTests testBIP32Vectors]' started.
 Test Case '-[HermitWalletTests.CryptoVectorTests testBIP32Vectors]' passed (0.001 seconds).
 Test Case '-[HermitWalletTests.CryptoVectorTests testBIP39Vectors]' started.
@@ -48,19 +66,19 @@ Test Case '-[HermitWalletTests.CryptoVectorTests testSLIP10Ed25519Vector]' start
 Test Case '-[HermitWalletTests.CryptoVectorTests testSLIP10Ed25519Vector]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.CryptoVectorTests testUnits]' started.
 Test Case '-[HermitWalletTests.CryptoVectorTests testUnits]' passed (0.000 seconds).
-Test Suite 'CryptoVectorTests' passed at 2026-11-13 00:50:15.913.
+Test Suite 'CryptoVectorTests' passed at 2026-12-05 16:24:54.123.
 	 Executed 11 tests, with 0 failures (0 unexpected) in 0.016 (0.017) seconds
-Test Suite 'DappProviderTests' started at 2026-11-13 00:50:15.913.
+Test Suite 'DappProviderTests' started at 2026-12-05 16:24:54.123.
 Test Case '-[HermitWalletTests.DappProviderTests testConnectFlowAndSigning]' started.
-Test Case '-[HermitWalletTests.DappProviderTests testConnectFlowAndSigning]' passed (0.021 seconds).
+Test Case '-[HermitWalletTests.DappProviderTests testConnectFlowAndSigning]' passed (0.025 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testDecodePermit2TypedData]' started.
-Test Case '-[HermitWalletTests.DappProviderTests testDecodePermit2TypedData]' passed (0.003 seconds).
+Test Case '-[HermitWalletTests.DappProviderTests testDecodePermit2TypedData]' passed (0.005 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testDecodeTransferAndNative]' started.
 Test Case '-[HermitWalletTests.DappProviderTests testDecodeTransferAndNative]' passed (0.001 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testDecodeUnlimitedApprove]' started.
 Test Case '-[HermitWalletTests.DappProviderTests testDecodeUnlimitedApprove]' passed (0.002 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testInjectedProviderInWebView]' started.
-Test Case '-[HermitWalletTests.DappProviderTests testInjectedProviderInWebView]' passed (1.246 seconds).
+Test Case '-[HermitWalletTests.DappProviderTests testInjectedProviderInWebView]' passed (1.447 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testLiveDappListsHermit]' started.
 Test Case '-[HermitWalletTests.DappProviderTests testLiveDappListsHermit]' skipped (0.003 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testLiveReadsAndCancelledTransaction]' started.
@@ -68,7 +86,7 @@ Test Case '-[HermitWalletTests.DappProviderTests testLiveReadsAndCancelledTransa
 Test Case '-[HermitWalletTests.DappProviderTests testMessageAndSignIn]' started.
 Test Case '-[HermitWalletTests.DappProviderTests testMessageAndSignIn]' passed (0.001 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testNoProviderOnHttpPages]' started.
-Test Case '-[HermitWalletTests.DappProviderTests testNoProviderOnHttpPages]' passed (0.071 seconds).
+Test Case '-[HermitWalletTests.DappProviderTests testNoProviderOnHttpPages]' passed (0.072 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testPermissionIsBoundToItsOrigin]' started.
 Test Case '-[HermitWalletTests.DappProviderTests testPermissionIsBoundToItsOrigin]' passed (0.006 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testPersonalSignVector]' started.
@@ -79,72 +97,30 @@ Test Case '-[HermitWalletTests.DappProviderTests testSiteChecks]' started.
 Test Case '-[HermitWalletTests.DappProviderTests testSiteChecks]' passed (0.001 seconds).
 Test Case '-[HermitWalletTests.DappProviderTests testTypedDataVector]' started.
 Test Case '-[HermitWalletTests.DappProviderTests testTypedDataVector]' passed (0.006 seconds).
-Test Suite 'DappProviderTests' passed at 2026-11-13 00:50:17.282.
-	 Executed 14 tests, with 2 tests skipped and 0 failures (0 unexpected) in 1.368 (1.368) seconds
-Test Suite 'HermitCloudTests' started at 2026-11-13 00:50:17.282.
-Test Case '-[HermitCloudTests.HermitCloudTests testCleanDropsThinking]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testCleanDropsThinking]' passed (0.000 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testCloudPromptIsV3]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testCloudPromptIsV3]' passed (0.010 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testCompletionReadsFinishReason]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testCompletionReadsFinishReason]' passed (0.000 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testEditedComposeFails]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testEditedComposeFails]' passed (0.015 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testEditedEventLogFails]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testEditedEventLogFails]' passed (0.013 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testEIP191Recovery]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testEIP191Recovery]' passed (0.001 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testExpectedTextIsModelAndHashes]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testExpectedTextIsModelAndHashes]' passed (0.000 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testExpiredCertificatesFail]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testExpiredCertificatesFail]' passed (0.007 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testFlippedQuoteByteFails]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testFlippedQuoteByteFails]' passed (0.018 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testGuestOSIsOneNEARPublishes]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testGuestOSIsOneNEARPublishes]' passed (0.033 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testIntelRootIsIntels]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testIntelRootIsIntels]' passed (0.000 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testLiveAttestation]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testLiveAttestation]' skipped (0.000 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testMissingGPUVerdictBlocksSending]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testMissingGPUVerdictBlocksSending]' passed (0.010 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testModelDiscoveryPicksNearTEEModels]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testModelDiscoveryPicksNearTEEModels]' passed (0.001 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testNRASTokenIsCheckedBeforeItsVerdict]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testNRASTokenIsCheckedBeforeItsVerdict]' passed (0.005 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testProofHeadline]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testProofHeadline]' passed (0.008 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testQuoteFieldsMatchDcapQvl]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testQuoteFieldsMatchDcapQvl]' passed (0.005 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testRealReportsPassEveryCheck]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testRealReportsPassEveryCheck]' passed (0.014 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testRequestBodyTurnsQwenReasoningOff]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testRequestBodyTurnsQwenReasoningOff]' passed (0.001 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testSignatureVerifies]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testSignatureVerifies]' passed (0.003 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testSwappedSignerFails]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testSwappedSignerFails]' passed (0.013 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testTLSBinding]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testTLSBinding]' passed (0.014 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testToolSchemaIsHermits]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testToolSchemaIsHermits]' passed (0.003 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testUnavailableSignatureIsNotASignature]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testUnavailableSignatureIsNotASignature]' passed (0.000 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testWrongModelFails]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testWrongModelFails]' passed (0.007 seconds).
-Test Case '-[HermitCloudTests.HermitCloudTests testWrongNonceFails]' started.
-Test Case '-[HermitCloudTests.HermitCloudTests testWrongNonceFails]' passed (0.007 seconds).
-Test Suite 'HermitCloudTests' passed at 2026-11-13 00:50:17.473.
-	 Executed 26 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.191 (0.192) seconds
-Test Suite 'HermitPromptTests' started at 2026-11-13 00:50:17.473.
+Test Suite 'DappProviderTests' passed at 2026-12-05 16:24:55.698.
+	 Executed 14 tests, with 2 tests skipped and 0 failures (0 unexpected) in 1.575 (1.575) seconds
+Test Suite 'EarnExploreLogicTests' started at 2026-12-05 16:24:55.698.
+Test Case '-[HermitUITests.EarnExploreLogicTests testEnterOpensOnlyATypoOfAName]' started.
+Test Case '-[HermitUITests.EarnExploreLogicTests testEnterOpensOnlyATypoOfAName]' passed (0.004 seconds).
+Test Case '-[HermitUITests.EarnExploreLogicTests testFeedKeepsUmbrellaOutOfDepositAndAddsUSDT0]' started.
+Test Case '-[HermitUITests.EarnExploreLogicTests testFeedKeepsUmbrellaOutOfDepositAndAddsUSDT0]' passed (0.002 seconds).
+Test Case '-[HermitUITests.EarnExploreLogicTests testParentChangeNeedsMembersToMatchTheTotal]' started.
+Test Case '-[HermitUITests.EarnExploreLogicTests testParentChangeNeedsMembersToMatchTheTotal]' passed (0.000 seconds).
+Test Case '-[HermitUITests.EarnExploreLogicTests testReserveFlagsStopFrozenAndPaused]' started.
+Test Case '-[HermitUITests.EarnExploreLogicTests testReserveFlagsStopFrozenAndPaused]' passed (0.000 seconds).
+Test Case '-[HermitUITests.EarnExploreLogicTests testSearchMatchesWordStartsAndChain]' started.
+Test Case '-[HermitUITests.EarnExploreLogicTests testSearchMatchesWordStartsAndChain]' passed (0.001 seconds).
+Test Suite 'EarnExploreLogicTests' passed at 2026-12-05 16:24:55.706.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'HermitPromptTests' started at 2026-12-05 16:24:55.706.
 Test Case '-[HermitCoreTests.HermitPromptTests testAppToolsAreTheTrainedOnesPlusQuote]' started.
-Test Case '-[HermitCoreTests.HermitPromptTests testAppToolsAreTheTrainedOnesPlusQuote]' passed (0.001 seconds).
+Test Case '-[HermitCoreTests.HermitPromptTests testAppToolsAreTheTrainedOnesPlusQuote]' passed (0.002 seconds).
 Test Case '-[HermitCoreTests.HermitPromptTests testFixedPromptBudget]' started.
 Test Case '-[HermitCoreTests.HermitPromptTests testFixedPromptBudget]' passed (0.001 seconds).
 Test Case '-[HermitCoreTests.HermitPromptTests testNeutralize]' started.
 Test Case '-[HermitCoreTests.HermitPromptTests testNeutralize]' passed (0.000 seconds).
 Test Case '-[HermitCoreTests.HermitPromptTests testRenderMatchesTraining4B]' started.
-Test Case '-[HermitCoreTests.HermitPromptTests testRenderMatchesTraining4B]' passed (0.000 seconds).
+Test Case '-[HermitCoreTests.HermitPromptTests testRenderMatchesTraining4B]' passed (0.001 seconds).
 Test Case '-[HermitCoreTests.HermitPromptTests testRenderMatchesTrainingLite]' started.
 Test Case '-[HermitCoreTests.HermitPromptTests testRenderMatchesTrainingLite]' passed (0.000 seconds).
 Test Case '-[HermitCoreTests.HermitPromptTests testRenderWithoutTools]' started.
@@ -153,9 +129,9 @@ Test Case '-[HermitCoreTests.HermitPromptTests testToolBlockMatchesTraining]' st
 Test Case '-[HermitCoreTests.HermitPromptTests testToolBlockMatchesTraining]' passed (0.000 seconds).
 Test Case '-[HermitCoreTests.HermitPromptTests testUntrainedEditsAreReal]' started.
 Test Case '-[HermitCoreTests.HermitPromptTests testUntrainedEditsAreReal]' passed (0.000 seconds).
-Test Suite 'HermitPromptTests' passed at 2026-11-13 00:50:17.478.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
-Test Suite 'HyperliquidProtectionTests' started at 2026-11-13 00:50:17.478.
+Test Suite 'HermitPromptTests' passed at 2026-12-05 16:24:55.710.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'HyperliquidProtectionTests' started at 2026-12-05 16:24:55.710.
 Test Case '-[HermitWalletTests.HyperliquidProtectionTests testCancelSeveral]' started.
 Test Case '-[HermitWalletTests.HyperliquidProtectionTests testCancelSeveral]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.HyperliquidProtectionTests testMakersForTests]' started.
@@ -166,13 +142,13 @@ Test Case '-[HermitWalletTests.HyperliquidProtectionTests testStopAloneForAShort
 Test Case '-[HermitWalletTests.HyperliquidProtectionTests testStopAloneForAShort]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.HyperliquidProtectionTests testTriggerSignedIsTheTriggerShown]' started.
 Test Case '-[HermitWalletTests.HyperliquidProtectionTests testTriggerSignedIsTheTriggerShown]' passed (0.000 seconds).
-Test Suite 'HyperliquidProtectionTests' passed at 2026-11-13 00:50:17.479.
+Test Suite 'HyperliquidProtectionTests' passed at 2026-12-05 16:24:55.711.
 	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'HyperliquidTests' started at 2026-11-13 00:50:17.479.
+Test Suite 'HyperliquidTests' started at 2026-12-05 16:24:55.711.
 Test Case '-[HermitWalletTests.HyperliquidTests testLeverageOnBuilderDex]' started.
 Test Case '-[HermitWalletTests.HyperliquidTests testLeverageOnBuilderDex]' passed (0.001 seconds).
 Test Case '-[HermitWalletTests.HyperliquidTests testOrderMsgpackHashAndSignature]' started.
-Test Case '-[HermitWalletTests.HyperliquidTests testOrderMsgpackHashAndSignature]' passed (0.001 seconds).
+Test Case '-[HermitWalletTests.HyperliquidTests testOrderMsgpackHashAndSignature]' passed (0.002 seconds).
 Test Case '-[HermitWalletTests.HyperliquidTests testRounding]' started.
 Test Case '-[HermitWalletTests.HyperliquidTests testRounding]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.HyperliquidTests testTakeProfitAndStopLossAnswersAreRead]' started.
@@ -181,18 +157,39 @@ Test Case '-[HermitWalletTests.HyperliquidTests testTriggerOrdersKeepTheirTrigge
 Test Case '-[HermitWalletTests.HyperliquidTests testTriggerOrdersKeepTheirTrigger]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.HyperliquidTests testUnifiedAccountReadsSpotUSDC]' started.
 Test Case '-[HermitWalletTests.HyperliquidTests testUnifiedAccountReadsSpotUSDC]' passed (0.000 seconds).
-Test Suite 'HyperliquidTests' passed at 2026-11-13 00:50:17.482.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
-Test Suite 'JupiterTests' started at 2026-11-13 00:50:17.482.
+Test Suite 'HyperliquidTests' passed at 2026-12-05 16:24:55.715.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'HyperliquidWithdrawTests' started at 2026-12-05 16:24:55.715.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testAmountText]' started.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testAmountText]' passed (0.000 seconds).
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testAtOrBelowTheFeeIsBlocked]' started.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testAtOrBelowTheFeeIsBlocked]' passed (0.000 seconds).
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testDigestAndSignatureMatchTheSDKOnItsOwnChainID]' started.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testDigestAndSignatureMatchTheSDKOnItsOwnChainID]' passed (0.002 seconds).
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testDigestAndSignatureOnArbitrum]' started.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testDigestAndSignatureOnArbitrum]' passed (0.003 seconds).
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testOnlyYourOwnAddressAndUnifiedAccountsToo]' started.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testOnlyYourOwnAddressAndUnifiedAccountsToo]' passed (0.000 seconds).
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testOpenPositionsWarnWhenLittleMarginStaysFree]' started.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testOpenPositionsWarnWhenLittleMarginStaysFree]' passed (0.000 seconds).
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testOverWithdrawableIsBlocked]' started.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testOverWithdrawableIsBlocked]' passed (0.000 seconds).
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testPlainWithdrawalPasses]' started.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testPlainWithdrawalPasses]' passed (0.000 seconds).
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testRequestBody]' started.
+Test Case '-[HermitWalletTests.HyperliquidWithdrawTests testRequestBody]' passed (0.000 seconds).
+Test Suite 'HyperliquidWithdrawTests' passed at 2026-12-05 16:24:55.721.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'JupiterTests' started at 2026-12-05 16:24:55.721.
 Test Case '-[HermitWalletTests.JupiterTests testRealJupiterTransactionsPass]' started.
 Test Case '-[HermitWalletTests.JupiterTests testRealJupiterTransactionsPass]' passed (0.006 seconds).
 Test Case '-[HermitWalletTests.JupiterTests testSimulationMustMatchTheQuote]' started.
 Test Case '-[HermitWalletTests.JupiterTests testSimulationMustMatchTheQuote]' passed (0.003 seconds).
 Test Case '-[HermitWalletTests.JupiterTests testTamperedTransactionsAreRefused]' started.
 Test Case '-[HermitWalletTests.JupiterTests testTamperedTransactionsAreRefused]' passed (0.008 seconds).
-Test Suite 'JupiterTests' passed at 2026-11-13 00:50:17.500.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.017 (0.018) seconds
-Test Suite 'LiveReadTests' started at 2026-11-13 00:50:17.500.
+Test Suite 'JupiterTests' passed at 2026-12-05 16:24:55.739.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.018 (0.018) seconds
+Test Suite 'LiveReadTests' started at 2026-12-05 16:24:55.739.
 Test Case '-[HermitWalletTests.LiveReadTests testAllChainIds]' started.
 Test Case '-[HermitWalletTests.LiveReadTests testAllChainIds]' skipped (0.000 seconds).
 Test Case '-[HermitWalletTests.LiveReadTests testBaseSepolia]' started.
@@ -205,13 +202,72 @@ Test Case '-[HermitWalletTests.LiveReadTests testSolanaDevnet]' started.
 Test Case '-[HermitWalletTests.LiveReadTests testSolanaDevnet]' skipped (0.000 seconds).
 Test Case '-[HermitWalletTests.LiveReadTests testTokenDecimalsOnChain]' started.
 Test Case '-[HermitWalletTests.LiveReadTests testTokenDecimalsOnChain]' skipped (0.000 seconds).
-Test Suite 'LiveReadTests' passed at 2026-11-13 00:50:17.501.
+Test Suite 'LiveReadTests' passed at 2026-12-05 16:24:55.740.
 	 Executed 6 tests, with 6 tests skipped and 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'MoneyFeatureTests' started at 2026-11-13 00:50:17.501.
+Test Suite 'MarketsSnapshots' started at 2026-12-05 16:24:55.740.
+Test Case '-[HermitUITests.MarketsSnapshots testPagesMarkets]' started.
+Test Case '-[HermitUITests.MarketsSnapshots testPagesMarkets]' passed (42.362 seconds).
+Test Suite 'MarketsSnapshots' passed at 2026-12-05 16:25:38.103.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.362 (42.362) seconds
+Test Suite 'ModelUpgradeSnapshots' started at 2026-12-05 16:25:38.103.
+Test Case '-[HermitUITests.ModelUpgradeSnapshots testUpgradeCard]' started.
+Test Case '-[HermitUITests.ModelUpgradeSnapshots testUpgradeCard]' passed (4.159 seconds).
+Test Suite 'ModelUpgradeSnapshots' passed at 2026-12-05 16:25:42.262.
+	 Executed 1 test, with 0 failures (0 unexpected) in 4.159 (4.159) seconds
+Test Suite 'ModelUpgradeTests' started at 2026-12-05 16:25:42.262.
+Test Case '-[HermitModelTests.ModelUpgradeTests testALandedUpgradeTakesOverAtLaunch]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testALandedUpgradeTakesOverAtLaunch]' passed (0.036 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testAModelPickedByHandIsNotReplaced]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testAModelPickedByHandIsNotReplaced]' passed (0.055 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testAnInterruptedDownloadLeavesTheOldModelWorking]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testAnInterruptedDownloadLeavesTheOldModelWorking]' passed (0.089 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testAnInterruptedFirstDownloadKeepsItsModel]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testAnInterruptedFirstDownloadKeepsItsModel]' passed (0.012 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testAnUpgradeAlreadyInUseCarriesOnDownloading]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testAnUpgradeAlreadyInUseCarriesOnDownloading]' passed (0.058 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testAtLaunchAMissingModelInUseHandsOverToItsUpgrade]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testAtLaunchAMissingModelInUseHandsOverToItsUpgrade]' passed (0.061 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testAV2ModelIsUntouched]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testAV2ModelIsUntouched]' passed (0.015 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testAV3ModelGetsTheV3PromptAndPacks]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testAV3ModelGetsTheV3PromptAndPacks]' passed (0.010 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testDefaultByMemory]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testDefaultByMemory]' passed (0.000 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testDownloadedByHandIsTheUsersChoice]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testDownloadedByHandIsTheUsersChoice]' passed (0.004 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testInitialSelection]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testInitialSelection]' passed (0.000 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testLiteIsToldByItsRepoName]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testLiteIsToldByItsRepoName]' passed (0.001 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testNotNowHoldsForBothLines]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testNotNowHoldsForBothLines]' passed (0.003 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testOfferedOnceThenNotNow]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testOfferedOnceThenNotNow]' passed (0.003 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testOldFilesOnlyGoOnceTheNewModelIsThere]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testOldFilesOnlyGoOnceTheNewModelIsThere]' passed (0.006 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testRemovingTheModelInUseDuringItsUpgradeHandsOverToTheUpgrade]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testRemovingTheModelInUseDuringItsUpgradeHandsOverToTheUpgrade]' passed (0.054 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testRemovingTheNewModelByHandIsAnAnswer]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testRemovingTheNewModelByHandIsAnAnswer]' passed (0.042 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testShippedCatalog]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testShippedCatalog]' passed (0.001 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testTheAppHasOneEngineHoweverManyAgents]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testTheAppHasOneEngineHoweverManyAgents]' passed (0.005 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testTheModelTheyHaveKeepsAnswering]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testTheModelTheyHaveKeepsAnswering]' passed (0.012 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testTheSwitchWaitsForTheChatToEnd]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testTheSwitchWaitsForTheChatToEnd]' passed (0.033 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testTheSwitchWaitsForTheVerifiedDownload]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testTheSwitchWaitsForTheVerifiedDownload]' passed (0.054 seconds).
+Test Case '-[HermitModelTests.ModelUpgradeTests testUpgradeDecision]' started.
+Test Case '-[HermitModelTests.ModelUpgradeTests testUpgradeDecision]' passed (0.000 seconds).
+Test Suite 'ModelUpgradeTests' passed at 2026-12-05 16:25:42.818.
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.555 (0.556) seconds
+Test Suite 'MoneyFeatureTests' started at 2026-12-05 16:25:42.818.
 Test Case '-[HermitCoreTests.MoneyFeatureTests testAmountCommasAndColumns]' started.
-Test Case '-[HermitCoreTests.MoneyFeatureTests testAmountCommasAndColumns]' passed (0.004 seconds).
+Test Case '-[HermitCoreTests.MoneyFeatureTests testAmountCommasAndColumns]' passed (0.007 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testAppRoutesABatchTheModelOnlyDescribed]' started.
-Test Case '-[HermitCoreTests.MoneyFeatureTests testAppRoutesABatchTheModelOnlyDescribed]' passed (0.004 seconds).
+Test Case '-[HermitCoreTests.MoneyFeatureTests testAppRoutesABatchTheModelOnlyDescribed]' passed (0.005 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testBatchTicker]' started.
 Test Case '-[HermitCoreTests.MoneyFeatureTests testBatchTicker]' passed (0.001 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testBlockedSendClaimedAsPreparedIsCorrected]' started.
@@ -221,11 +277,11 @@ Test Case '-[HermitCoreTests.MoneyFeatureTests testChainWords]' passed (0.000 se
 Test Case '-[HermitCoreTests.MoneyFeatureTests testDepositAndWithdrawIntents]' started.
 Test Case '-[HermitCoreTests.MoneyFeatureTests testDepositAndWithdrawIntents]' passed (0.001 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testDepositFallbackAndModelCall]' started.
-Test Case '-[HermitCoreTests.MoneyFeatureTests testDepositFallbackAndModelCall]' passed (0.003 seconds).
+Test Case '-[HermitCoreTests.MoneyFeatureTests testDepositFallbackAndModelCall]' passed (0.005 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testFileBudget]' started.
 Test Case '-[HermitCoreTests.MoneyFeatureTests testFileBudget]' passed (0.000 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testLoopPassesTheAdjustedArguments]' started.
-Test Case '-[HermitCoreTests.MoneyFeatureTests testLoopPassesTheAdjustedArguments]' passed (0.001 seconds).
+Test Case '-[HermitCoreTests.MoneyFeatureTests testLoopPassesTheAdjustedArguments]' passed (0.002 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testMCPEventStreamsAndParamTypes]' started.
 Test Case '-[HermitCoreTests.MoneyFeatureTests testMCPEventStreamsAndParamTypes]' passed (0.000 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testMultisendGuard]' started.
@@ -237,127 +293,125 @@ Test Case '-[HermitCoreTests.MoneyFeatureTests testNewToolsAreGuardedAndScrubbed
 Test Case '-[HermitCoreTests.MoneyFeatureTests testRecipientTable]' started.
 Test Case '-[HermitCoreTests.MoneyFeatureTests testRecipientTable]' passed (0.000 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testSavedChatsDropMoneyButtons]' started.
-Test Case '-[HermitCoreTests.MoneyFeatureTests testSavedChatsDropMoneyButtons]' passed (0.000 seconds).
+Test Case '-[HermitCoreTests.MoneyFeatureTests testSavedChatsDropMoneyButtons]' passed (0.001 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testSolanaListArguments]' started.
-Test Case '-[HermitCoreTests.MoneyFeatureTests testSolanaListArguments]' passed (0.005 seconds).
+Test Case '-[HermitCoreTests.MoneyFeatureTests testSolanaListArguments]' passed (0.006 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testSplitSolanaListBecomesOneBatch]' started.
-Test Case '-[HermitCoreTests.MoneyFeatureTests testSplitSolanaListBecomesOneBatch]' passed (0.003 seconds).
+Test Case '-[HermitCoreTests.MoneyFeatureTests testSplitSolanaListBecomesOneBatch]' passed (0.004 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testUnnamedChainIsDropped]' started.
 Test Case '-[HermitCoreTests.MoneyFeatureTests testUnnamedChainIsDropped]' passed (0.000 seconds).
 Test Case '-[HermitCoreTests.MoneyFeatureTests testXLSX]' started.
-Test Case '-[HermitCoreTests.MoneyFeatureTests testXLSX]' passed (0.001 seconds).
-Test Suite 'MoneyFeatureTests' passed at 2026-11-13 00:50:17.530.
-	 Executed 19 tests, with 0 failures (0 unexpected) in 0.029 (0.029) seconds
-Test Suite 'NearIntentsTests' started at 2026-11-13 00:50:17.530.
-Test Case '-[HermitWalletTests.NearIntentsTests testAgentToolsParseChainsAndPrepareIsGuarded]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testAgentToolsParseChainsAndPrepareIsGuarded]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testErrorsInPlainWords]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testErrorsInPlainWords]' passed (0.001 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testJunkTokensAreNotOffered]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testJunkTokensAreNotOffered]' passed (0.011 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testLiveDryQuote]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testLiveDryQuote]' skipped (0.000 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testQuoteRequestAndParse]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testQuoteRequestAndParse]' passed (0.002 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testRouteMinimumAndLossInPlainWords]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testRouteMinimumAndLossInPlainWords]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testSignatureMatchesSDKOnLiveQuotes]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testSignatureMatchesSDKOnLiveQuotes]' passed (0.004 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testSignatureNonDryAndTampering]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testSignatureNonDryAndTampering]' passed (0.004 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testSpendPolicy]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testSpendPolicy]' passed (0.003 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testSpendPolicyAgentTrade]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testSpendPolicyAgentTrade]' passed (0.001 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testStableStringify]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testStableStringify]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testStatusesAndSubmit]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testStatusesAndSubmit]' passed (0.002 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testTokensAndAssetMapping]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testTokensAndAssetMapping]' passed (0.010 seconds).
-Test Case '-[HermitWalletTests.NearIntentsTests testUnsignedQuotesAreRefused]' started.
-Test Case '-[HermitWalletTests.NearIntentsTests testUnsignedQuotesAreRefused]' passed (0.000 seconds).
-Test Suite 'NearIntentsTests' passed at 2026-11-13 00:50:17.568.
-	 Executed 14 tests, with 1 test skipped and 0 failures (0 unexpected) in 0.038 (0.038) seconds
-Test Suite 'NearStakingTests' started at 2026-11-13 00:50:17.568.
-Test Case '-[HermitWalletTests.NearStakingTests testGetAccountFromRecordedResponse]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testGetAccountFromRecordedResponse]' passed (0.001 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testPolicyCapAppliesToAnAgentStake]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testPolicyCapAppliesToAnAgentStake]' passed (0.004 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testPoolNamesAndWords]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testPoolNamesAndWords]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testReserveIsAlwaysKept]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testReserveIsAlwaysKept]' passed (0.001 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testStakeIsRefusedWhenThePoolIsntRight]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testStakeIsRefusedWhenThePoolIsntRight]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testStakeReview]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testStakeReview]' passed (0.001 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testStakingCallsMatchNearApiJs]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testStakingCallsMatchNearApiJs]' passed (0.002 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testToolRoutingForNear]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testToolRoutingForNear]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testUnstakeAndWithdrawReviews]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testUnstakeAndWithdrawReviews]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testValidatorSetAndShortlist]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testValidatorSetAndShortlist]' passed (0.003 seconds).
-Test Case '-[HermitWalletTests.NearStakingTests testWhichPoolsAWalletUsed]' started.
-Test Case '-[HermitWalletTests.NearStakingTests testWhichPoolsAWalletUsed]' passed (0.001 seconds).
-Test Suite 'NearStakingTests' passed at 2026-11-13 00:50:17.581.
-	 Executed 11 tests, with 0 failures (0 unexpected) in 0.013 (0.013) seconds
-Test Suite 'NearTests' started at 2026-11-13 00:50:17.582.
-Test Case '-[HermitWalletTests.NearTests testAccountIds]' started.
-Test Case '-[HermitWalletTests.NearTests testAccountIds]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearTests testAvailableBalanceLessStorage]' started.
-Test Case '-[HermitWalletTests.NearTests testAvailableBalanceLessStorage]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearTests testDerivation]' started.
-Test Case '-[HermitWalletTests.NearTests testDerivation]' passed (0.002 seconds).
-Test Case '-[HermitWalletTests.NearTests testFtTransferWithStorageMatchesNearApiJs]' started.
-Test Case '-[HermitWalletTests.NearTests testFtTransferWithStorageMatchesNearApiJs]' passed (0.001 seconds).
-Test Case '-[HermitWalletTests.NearTests testNewWalletGetsNearAccount]' started.
-Test Case '-[HermitWalletTests.NearTests testNewWalletGetsNearAccount]' passed (0.002 seconds).
-Test Case '-[HermitWalletTests.NearTests testRecordDecodesWithoutNearAccount]' started.
-Test Case '-[HermitWalletTests.NearTests testRecordDecodesWithoutNearAccount]' passed (0.000 seconds).
-Test Case '-[HermitWalletTests.NearTests testTransferMatchesNearApiJs]' started.
-Test Case '-[HermitWalletTests.NearTests testTransferMatchesNearApiJs]' passed (0.001 seconds).
-Test Suite 'NearTests' passed at 2026-11-13 00:50:17.588.
-	 Executed 7 tests, with 0 failures (0 unexpected) in 0.006 (0.007) seconds
-Test Suite 'RelayTests' started at 2026-11-13 00:50:17.588.
+Test Case '-[HermitCoreTests.MoneyFeatureTests testXLSX]' passed (0.003 seconds).
+Test Suite 'MoneyFeatureTests' passed at 2026-12-05 16:25:42.857.
+	 Executed 19 tests, with 0 failures (0 unexpected) in 0.039 (0.039) seconds
+Test Suite 'PageTabSnapshots' started at 2026-12-05 16:25:42.857.
+Test Case '-[HermitUITests.PageTabSnapshots testPagesTabs]' started.
+Test Case '-[HermitUITests.PageTabSnapshots testPagesTabs]' passed (29.974 seconds).
+Test Suite 'PageTabSnapshots' passed at 2026-12-05 16:26:12.831.
+	 Executed 1 test, with 0 failures (0 unexpected) in 29.974 (29.974) seconds
+Test Suite 'PayCalExploreSnapshots' started at 2026-12-05 16:26:12.831.
+Test Case '-[HermitUITests.PayCalExploreSnapshots testPagesCalendar]' started.
+Test Case '-[HermitUITests.PayCalExploreSnapshots testPagesCalendar]' passed (6.973 seconds).
+Test Case '-[HermitUITests.PayCalExploreSnapshots testPagesExplore]' started.
+Test Case '-[HermitUITests.PayCalExploreSnapshots testPagesExplore]' passed (8.059 seconds).
+Test Case '-[HermitUITests.PayCalExploreSnapshots testPagesPayments]' started.
+Test Case '-[HermitUITests.PayCalExploreSnapshots testPagesPayments]' passed (8.661 seconds).
+Test Case '-[HermitUITests.PayCalExploreSnapshots testPagesSheets]' started.
+Test Case '-[HermitUITests.PayCalExploreSnapshots testPagesSheets]' passed (7.467 seconds).
+Test Suite 'PayCalExploreSnapshots' passed at 2026-12-05 16:26:43.992.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 31.161 (31.161) seconds
+Test Suite 'RelayTests' started at 2026-12-05 16:26:43.992.
 Test Case '-[HermitWalletTests.RelayTests testRealShapesPass]' started.
-Test Case '-[HermitWalletTests.RelayTests testRealShapesPass]' passed (0.002 seconds).
+Test Case '-[HermitWalletTests.RelayTests testRealShapesPass]' passed (0.003 seconds).
 Test Case '-[HermitWalletTests.RelayTests testSolanaSteps]' started.
-Test Case '-[HermitWalletTests.RelayTests testSolanaSteps]' passed (0.003 seconds).
+Test Case '-[HermitWalletTests.RelayTests testSolanaSteps]' passed (0.004 seconds).
 Test Case '-[HermitWalletTests.RelayTests testTamperedEVMStepsAreRefused]' started.
-Test Case '-[HermitWalletTests.RelayTests testTamperedEVMStepsAreRefused]' passed (0.005 seconds).
-Test Suite 'RelayTests' passed at 2026-11-13 00:50:17.598.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
-Test Suite 'SecureEnclaveFileStoreTests' started at 2026-11-13 00:50:17.598.
+Test Case '-[HermitWalletTests.RelayTests testTamperedEVMStepsAreRefused]' passed (0.006 seconds).
+Test Suite 'RelayTests' passed at 2026-12-05 16:26:44.005.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.012 (0.012) seconds
+Test Suite 'SecureEnclaveFileStoreTests' started at 2026-12-05 16:26:44.005.
 Test Case '-[HermitWalletTests.SecureEnclaveFileStoreTests testCreateWithPhraseMatchesExport]' started.
 Test Case '-[HermitWalletTests.SecureEnclaveFileStoreTests testCreateWithPhraseMatchesExport]' passed (0.004 seconds).
 Test Case '-[HermitWalletTests.SecureEnclaveFileStoreTests testMainnetGuardBlocksWhenOff]' started.
 Test Case '-[HermitWalletTests.SecureEnclaveFileStoreTests testMainnetGuardBlocksWhenOff]' passed (0.002 seconds).
 Test Case '-[HermitWalletTests.SecureEnclaveFileStoreTests testSealOpenRemoveRoundTrip]' started.
-Test Case '-[HermitWalletTests.SecureEnclaveFileStoreTests testSealOpenRemoveRoundTrip]' passed (0.027 seconds).
+Test Case '-[HermitWalletTests.SecureEnclaveFileStoreTests testSealOpenRemoveRoundTrip]' passed (0.029 seconds).
 Test Case '-[HermitWalletTests.SecureEnclaveFileStoreTests testSendLogAndWhitelistBook]' started.
 Test Case '-[HermitWalletTests.SecureEnclaveFileStoreTests testSendLogAndWhitelistBook]' passed (0.002 seconds).
-Test Suite 'SecureEnclaveFileStoreTests' passed at 2026-11-13 00:50:17.634.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.035 (0.035) seconds
-Test Suite 'SolanaBatchTests' started at 2026-11-13 00:50:17.634.
+Test Suite 'SecureEnclaveFileStoreTests' passed at 2026-12-05 16:26:44.043.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.038 (0.038) seconds
+Test Suite 'ShellLogicTests' started at 2026-12-05 16:26:44.043.
+Test Case '-[HermitUITests.ShellLogicTests testDeletingTheOpenChatStopsIt]' started.
+Test Case '-[HermitUITests.ShellLogicTests testDeletingTheOpenChatStopsIt]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ShellLogicTests testNetworkFollowUpNeedsAQuestion]' started.
+Test Case '-[HermitUITests.ShellLogicTests testNetworkFollowUpNeedsAQuestion]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ShellLogicTests testProjectInstructionsReachTheModel]' started.
+Test Case '-[HermitUITests.ShellLogicTests testProjectInstructionsReachTheModel]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ShellLogicTests testSavingAnAutomationTwiceKeepsItsRuns]' started.
+Test Case '-[HermitUITests.ShellLogicTests testSavingAnAutomationTwiceKeepsItsRuns]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ShellLogicTests testSiteApprovalsAreNotChatCards]' started.
+Test Case '-[HermitUITests.ShellLogicTests testSiteApprovalsAreNotChatCards]' passed (0.001 seconds).
+Test Case '-[HermitUITests.ShellLogicTests testToastKind]' started.
+Test Case '-[HermitUITests.ShellLogicTests testToastKind]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ShellLogicTests testUnknownLinkOpensNothing]' started.
+Test Case '-[HermitUITests.ShellLogicTests testUnknownLinkOpensNothing]' passed (0.000 seconds).
+Test Suite 'ShellLogicTests' passed at 2026-12-05 16:26:44.045.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'SnapshotStoreTests' started at 2026-12-05 16:26:44.045.
+Test Case '-[HermitUITests.SnapshotStoreTests testAgeInWords]' started.
+Test Case '-[HermitUITests.SnapshotStoreTests testAgeInWords]' passed (0.000 seconds).
+Test Case '-[HermitUITests.SnapshotStoreTests testCorruptFileIsIgnoredAndRemoved]' started.
+Test Case '-[HermitUITests.SnapshotStoreTests testCorruptFileIsIgnoredAndRemoved]' passed (0.001 seconds).
+Test Case '-[HermitUITests.SnapshotStoreTests testFileNamesStayInTheFolder]' started.
+Test Case '-[HermitUITests.SnapshotStoreTests testFileNamesStayInTheFolder]' passed (0.000 seconds).
+Test Case '-[HermitUITests.SnapshotStoreTests testMissingAndTooOldAreNil]' started.
+Test Case '-[HermitUITests.SnapshotStoreTests testMissingAndTooOldAreNil]' passed (0.001 seconds).
+Test Case '-[HermitUITests.SnapshotStoreTests testRoundTripKeepsValueAndDate]' started.
+Test Case '-[HermitUITests.SnapshotStoreTests testRoundTripKeepsValueAndDate]' passed (0.001 seconds).
+Test Case '-[HermitUITests.SnapshotStoreTests testStoreWithoutFolderKeepsNothing]' started.
+Test Case '-[HermitUITests.SnapshotStoreTests testStoreWithoutFolderKeepsNothing]' passed (0.000 seconds).
+Test Case '-[HermitUITests.SnapshotStoreTests testWalletsHaveTheirOwnFiles]' started.
+Test Case '-[HermitUITests.SnapshotStoreTests testWalletsHaveTheirOwnFiles]' passed (0.002 seconds).
+Test Case '-[HermitUITests.SnapshotStoreTests testWrongShapeIsIgnored]' started.
+Test Case '-[HermitUITests.SnapshotStoreTests testWrongShapeIsIgnored]' passed (0.000 seconds).
+Test Suite 'SnapshotStoreTests' passed at 2026-12-05 16:26:44.050.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'Snapshots' started at 2026-12-05 16:26:44.050.
+Test Case '-[HermitUITests.Snapshots testApproval]' started.
+Test Case '-[HermitUITests.Snapshots testApproval]' passed (3.061 seconds).
+Test Case '-[HermitUITests.Snapshots testChat]' started.
+Test Case '-[HermitUITests.Snapshots testChat]' passed (5.010 seconds).
+Test Case '-[HermitUITests.Snapshots testChatFilled]' started.
+Test Case '-[HermitUITests.Snapshots testChatFilled]' passed (2.494 seconds).
+Test Case '-[HermitUITests.Snapshots testHome]' started.
+Test Case '-[HermitUITests.Snapshots testHome]' passed (1.710 seconds).
+Test Case '-[HermitUITests.Snapshots testMark]' started.
+Test Case '-[HermitUITests.Snapshots testMark]' passed (1.239 seconds).
+Test Case '-[HermitUITests.Snapshots testMessagesPlain]' started.
+Test Case '-[HermitUITests.Snapshots testMessagesPlain]' passed (2.080 seconds).
+Test Case '-[HermitUITests.Snapshots testPages]' started.
+Test Case '-[HermitUITests.Snapshots testPages]' passed (50.066 seconds).
+Test Case '-[HermitUITests.Snapshots testSidebarPlain]' started.
+Test Case '-[HermitUITests.Snapshots testSidebarPlain]' passed (1.298 seconds).
+Test Suite 'Snapshots' passed at 2026-12-05 16:27:51.008.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 66.958 (66.958) seconds
+Test Suite 'SolanaBatchTests' started at 2026-12-05 16:27:51.008.
 Test Case '-[HermitWalletTests.SolanaBatchTests testAccountAnswersAreReadOrRefused]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testAccountAnswersAreReadOrRefused]' passed (0.000 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testAccountAnswersAreReadOrRefused]' passed (0.001 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testApprovalRechecksTheLimitAndInterruptedRows]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testApprovalRechecksTheLimitAndInterruptedRows]' passed (0.118 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testApprovalRechecksTheLimitAndInterruptedRows]' passed (0.132 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testCountedThenExpiredRowIsCountedOnce]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testCountedThenExpiredRowIsCountedOnce]' passed (0.158 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testCountedThenExpiredRowIsCountedOnce]' passed (0.162 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testDecimals]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testDecimals]' passed (0.010 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testExpiredTransferStopsAndCanGoAgain]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testExpiredTransferStopsAndCanGoAgain]' passed (0.013 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testExpiredTransferStopsAndCanGoAgain]' passed (0.014 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testFailedOnChainStops]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testFailedOnChainStops]' passed (0.020 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testFees]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testFees]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testInstructions]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testInstructions]' passed (0.064 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testInstructions]' passed (0.066 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testInterruptedRunNeverPaysTwice]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testInterruptedRunNeverPaysTwice]' passed (0.013 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testLinksAndSavedPlans]' started.
@@ -365,40 +419,40 @@ Test Case '-[HermitWalletTests.SolanaBatchTests testLinksAndSavedPlans]' passed 
 Test Case '-[HermitWalletTests.SolanaBatchTests testListGuards]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testListGuards]' passed (0.003 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testOneApprovalForTheListAndAnotherForRetry]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testOneApprovalForTheListAndAnotherForRetry]' passed (0.276 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testOneApprovalForTheListAndAnotherForRetry]' passed (0.282 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testPictureAndWhitelistRules]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testPictureAndWhitelistRules]' passed (0.001 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testPolicyOnTheBatchTotal]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testPolicyOnTheBatchTotal]' passed (0.076 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testPolicyOnTheBatchTotal]' passed (0.077 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testRecipientAccountGuards]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testRecipientAccountGuards]' passed (0.036 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testRecipientAccountGuards]' passed (0.037 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testRouting]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testRouting]' passed (0.007 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testSeenButUnconfirmedIsNeverSentAgain]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testSeenButUnconfirmedIsNeverSentAgain]' passed (0.020 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testSeenButUnconfirmedIsNeverSentAgain]' passed (0.021 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testSendsOneByOne]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testSendsOneByOne]' passed (0.019 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testSolReviewMath]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testSolReviewMath]' passed (0.027 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testStopsOnFailureAndRetriesTheRest]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testStopsOnFailureAndRetriesTheRest]' passed (0.170 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testStopsOnFailureAndRetriesTheRest]' passed (0.173 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testTokenReviewMath]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testTokenReviewMath]' passed (0.048 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testTokenReviewMath]' passed (0.050 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testUnconfirmedTransferIsNeverSentTwice]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testUnconfirmedTransferIsNeverSentTwice]' passed (0.018 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testUnconfirmedTransferThatExpiredGoesAgain]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testUnconfirmedTransferThatExpiredGoesAgain]' passed (0.013 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testWalletGuards]' started.
-Test Case '-[HermitWalletTests.SolanaBatchTests testWalletGuards]' passed (0.375 seconds).
+Test Case '-[HermitWalletTests.SolanaBatchTests testWalletGuards]' passed (0.384 seconds).
 Test Case '-[HermitWalletTests.SolanaBatchTests testWrongKeyNeverBroadcasts]' started.
 Test Case '-[HermitWalletTests.SolanaBatchTests testWrongKeyNeverBroadcasts]' passed (0.005 seconds).
-Test Suite 'SolanaBatchTests' passed at 2026-11-13 00:50:19.134.
-	 Executed 25 tests, with 0 failures (0 unexpected) in 1.500 (1.501) seconds
-Test Suite 'SolanaDappTests' started at 2026-11-13 00:50:19.134.
+Test Suite 'SolanaBatchTests' passed at 2026-12-05 16:27:52.553.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 1.544 (1.545) seconds
+Test Suite 'SolanaDappTests' started at 2026-12-05 16:27:52.553.
 Test Case '-[HermitWalletTests.SolanaDappTests testBalanceChangesAndOutflow]' started.
-Test Case '-[HermitWalletTests.SolanaDappTests testBalanceChangesAndOutflow]' passed (0.005 seconds).
+Test Case '-[HermitWalletTests.SolanaDappTests testBalanceChangesAndOutflow]' passed (0.007 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testJupiterV0WithLookupTables]' started.
-Test Case '-[HermitWalletTests.SolanaDappTests testJupiterV0WithLookupTables]' passed (0.025 seconds).
+Test Case '-[HermitWalletTests.SolanaDappTests testJupiterV0WithLookupTables]' passed (0.026 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testLiveCancelledSignAndSendOnDevnet]' started.
 Test Case '-[HermitWalletTests.SolanaDappTests testLiveCancelledSignAndSendOnDevnet]' skipped (0.000 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testLiveJupiterListsHermit]' started.
@@ -406,24 +460,24 @@ Test Case '-[HermitWalletTests.SolanaDappTests testLiveJupiterListsHermit]' skip
 Test Case '-[HermitWalletTests.SolanaDappTests testMainnetV1]' started.
 Test Case '-[HermitWalletTests.SolanaDappTests testMainnetV1]' passed (0.003 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testProviderConnectSignMessageAndTransaction]' started.
-Test Case '-[HermitWalletTests.SolanaDappTests testProviderConnectSignMessageAndTransaction]' passed (0.276 seconds).
+Test Case '-[HermitWalletTests.SolanaDappTests testProviderConnectSignMessageAndTransaction]' passed (0.321 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testRejectsWhatItCantRead]' started.
-Test Case '-[HermitWalletTests.SolanaDappTests testRejectsWhatItCantRead]' passed (0.006 seconds).
+Test Case '-[HermitWalletTests.SolanaDappTests testRejectsWhatItCantRead]' passed (0.005 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testReviewDecodesCommonPrograms]' started.
-Test Case '-[HermitWalletTests.SolanaDappTests testReviewDecodesCommonPrograms]' passed (0.050 seconds).
+Test Case '-[HermitWalletTests.SolanaDappTests testReviewDecodesCommonPrograms]' passed (0.047 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testSignerRulesAndMessages]' started.
 Test Case '-[HermitWalletTests.SolanaDappTests testSignerRulesAndMessages]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testSignOnlyTransactionCountsTowardDailyLimit]' started.
-Test Case '-[HermitWalletTests.SolanaDappTests testSignOnlyTransactionCountsTowardDailyLimit]' passed (0.647 seconds).
+Test Case '-[HermitWalletTests.SolanaDappTests testSignOnlyTransactionCountsTowardDailyLimit]' passed (0.390 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testToken2022ExtensionWarnings]' started.
 Test Case '-[HermitWalletTests.SolanaDappTests testToken2022ExtensionWarnings]' passed (0.001 seconds).
 Test Case '-[HermitWalletTests.SolanaDappTests testWalletStandardInWebView]' started.
-Test Case '-[HermitWalletTests.SolanaDappTests testWalletStandardInWebView]' passed (0.304 seconds).
-Test Suite 'SolanaDappTests' passed at 2026-11-13 00:50:20.453.
-	 Executed 12 tests, with 2 tests skipped and 0 failures (0 unexpected) in 1.318 (1.319) seconds
-Test Suite 'SolanaTests' started at 2026-11-13 00:50:20.454.
+Test Case '-[HermitWalletTests.SolanaDappTests testWalletStandardInWebView]' passed (0.458 seconds).
+Test Suite 'SolanaDappTests' passed at 2026-12-05 16:27:53.811.
+	 Executed 12 tests, with 2 tests skipped and 0 failures (0 unexpected) in 1.257 (1.258) seconds
+Test Suite 'SolanaTests' started at 2026-12-05 16:27:53.811.
 Test Case '-[HermitWalletTests.SolanaTests testAssociatedTokenAccount]' started.
-Test Case '-[HermitWalletTests.SolanaTests testAssociatedTokenAccount]' passed (0.037 seconds).
+Test Case '-[HermitWalletTests.SolanaTests testAssociatedTokenAccount]' passed (0.035 seconds).
 Test Case '-[HermitWalletTests.SolanaTests testBase58]' started.
 Test Case '-[HermitWalletTests.SolanaTests testBase58]' passed (0.000 seconds).
 Test Case '-[HermitWalletTests.SolanaTests testOnCurve]' started.
@@ -432,18 +486,27 @@ Test Case '-[HermitWalletTests.SolanaTests testSOLTransferMessageMatchesSolders]
 Test Case '-[HermitWalletTests.SolanaTests testSOLTransferMessageMatchesSolders]' passed (0.002 seconds).
 Test Case '-[HermitWalletTests.SolanaTests testSPLTransferMessageMatchesSolders]' started.
 Test Case '-[HermitWalletTests.SolanaTests testSPLTransferMessageMatchesSolders]' passed (0.025 seconds).
-Test Suite 'SolanaTests' passed at 2026-11-13 00:50:20.575.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.121 (0.121) seconds
-Test Suite 'TableAndVaultTests' started at 2026-11-13 00:50:20.575.
+Test Suite 'SolanaTests' passed at 2026-12-05 16:27:53.931.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.119 (0.120) seconds
+Test Suite 'SpendPolicyTests' started at 2026-12-05 16:27:53.931.
+Test Case '-[HermitWalletTests.SpendPolicyTests testAgentToolsParseChainsAndPrepareIsGuarded]' started.
+Test Case '-[HermitWalletTests.SpendPolicyTests testAgentToolsParseChainsAndPrepareIsGuarded]' passed (0.002 seconds).
+Test Case '-[HermitWalletTests.SpendPolicyTests testSpendPolicy]' started.
+Test Case '-[HermitWalletTests.SpendPolicyTests testSpendPolicy]' passed (0.002 seconds).
+Test Case '-[HermitWalletTests.SpendPolicyTests testSpendPolicyAgentTrade]' started.
+Test Case '-[HermitWalletTests.SpendPolicyTests testSpendPolicyAgentTrade]' passed (0.001 seconds).
+Test Suite 'SpendPolicyTests' passed at 2026-12-05 16:27:53.937.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'TableAndVaultTests' started at 2026-12-05 16:27:53.937.
 Test Case '-[HermitWalletTests.TableAndVaultTests testSpendLimitAndAddressBook]' started.
-Test Case '-[HermitWalletTests.TableAndVaultTests testSpendLimitAndAddressBook]' passed (0.002 seconds).
+Test Case '-[HermitWalletTests.TableAndVaultTests testSpendLimitAndAddressBook]' passed (0.001 seconds).
 Test Case '-[HermitWalletTests.TableAndVaultTests testTokenTable]' started.
 Test Case '-[HermitWalletTests.TableAndVaultTests testTokenTable]' passed (0.005 seconds).
 Test Case '-[HermitWalletTests.TableAndVaultTests testVaultLifecycleInMemory]' started.
-Test Case '-[HermitWalletTests.TableAndVaultTests testVaultLifecycleInMemory]' passed (0.011 seconds).
-Test Suite 'TableAndVaultTests' passed at 2026-11-13 00:50:20.593.
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.018 (0.018) seconds
-Test Suite 'ToolCallParserTests' started at 2026-11-13 00:50:20.593.
+Test Case '-[HermitWalletTests.TableAndVaultTests testVaultLifecycleInMemory]' passed (0.010 seconds).
+Test Suite 'TableAndVaultTests' passed at 2026-12-05 16:27:53.953.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.016 (0.016) seconds
+Test Suite 'ToolCallParserTests' started at 2026-12-05 16:27:53.953.
 Test Case '-[HermitCoreTests.ToolCallParserTests testBareJSONCall]' started.
 Test Case '-[HermitCoreTests.ToolCallParserTests testBareJSONCall]' passed (0.000 seconds).
 Test Case '-[HermitCoreTests.ToolCallParserTests testMalformedIsNeverText]' started.
@@ -466,9 +529,9 @@ Test Case '-[HermitCoreTests.ToolCallParserTests testUnclosedCallFollowedByAnoth
 Test Case '-[HermitCoreTests.ToolCallParserTests testUnclosedCallFollowedByAnother]' passed (0.000 seconds).
 Test Case '-[HermitCoreTests.ToolCallParserTests testWellFormed]' started.
 Test Case '-[HermitCoreTests.ToolCallParserTests testWellFormed]' passed (0.000 seconds).
-Test Suite 'ToolCallParserTests' passed at 2026-11-13 00:50:20.596.
+Test Suite 'ToolCallParserTests' passed at 2026-12-05 16:27:53.956.
 	 Executed 11 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
-Test Suite 'ToolLoopTests' started at 2026-11-13 00:50:20.596.
+Test Suite 'ToolLoopTests' started at 2026-12-05 16:27:53.956.
 Test Case '-[HermitCoreTests.ToolLoopTests testAddressInAttachedFileDoesNotCount]' started.
 Test Case '-[HermitCoreTests.ToolLoopTests testAddressInAttachedFileDoesNotCount]' passed (0.002 seconds).
 Test Case '-[HermitCoreTests.ToolLoopTests testAnswerNowCannotInventAPrice]' started.
@@ -488,7 +551,7 @@ Test Case '-[HermitCoreTests.ToolLoopTests testMalformedCallFallsBackWithoutGarb
 Test Case '-[HermitCoreTests.ToolLoopTests testMalformedThenRecovered]' started.
 Test Case '-[HermitCoreTests.ToolLoopTests testMalformedThenRecovered]' passed (0.001 seconds).
 Test Case '-[HermitCoreTests.ToolLoopTests testMoneyNotesOnlyForMoneyMessages]' started.
-Test Case '-[HermitCoreTests.ToolLoopTests testMoneyNotesOnlyForMoneyMessages]' passed (0.003 seconds).
+Test Case '-[HermitCoreTests.ToolLoopTests testMoneyNotesOnlyForMoneyMessages]' passed (0.002 seconds).
 Test Case '-[HermitCoreTests.ToolLoopTests testParallelCallsAndMaths]' started.
 Test Case '-[HermitCoreTests.ToolLoopTests testParallelCallsAndMaths]' passed (0.001 seconds).
 Test Case '-[HermitCoreTests.ToolLoopTests testPriceThenAnswer]' started.
@@ -500,7 +563,7 @@ Test Case '-[HermitCoreTests.ToolLoopTests testRepeatedCallsRunOnceAndStuckModel
 Test Case '-[HermitCoreTests.ToolLoopTests testRepeatGuardStillWorksAndIgnoresToolJSON]' started.
 Test Case '-[HermitCoreTests.ToolLoopTests testRepeatGuardStillWorksAndIgnoresToolJSON]' passed (0.001 seconds).
 Test Case '-[HermitCoreTests.ToolLoopTests testRoundLimit]' started.
-Test Case '-[HermitCoreTests.ToolLoopTests testRoundLimit]' passed (0.001 seconds).
+Test Case '-[HermitCoreTests.ToolLoopTests testRoundLimit]' passed (0.002 seconds).
 Test Case '-[HermitCoreTests.ToolLoopTests testSecondMessageKeepsHistoryAndLiteFamily]' started.
 Test Case '-[HermitCoreTests.ToolLoopTests testSecondMessageKeepsHistoryAndLiteFamily]' passed (0.001 seconds).
 Test Case '-[HermitCoreTests.ToolLoopTests testSendToTypedAddressIsPrepared]' started.
@@ -521,25 +584,25 @@ Test Case '-[HermitCoreTests.ToolLoopTests testTwoSendsKeepTwoButtons]' started.
 Test Case '-[HermitCoreTests.ToolLoopTests testTwoSendsKeepTwoButtons]' passed (0.002 seconds).
 Test Case '-[HermitCoreTests.ToolLoopTests testUnknownToolIsAnErrorNotACrash]' started.
 Test Case '-[HermitCoreTests.ToolLoopTests testUnknownToolIsAnErrorNotACrash]' passed (0.001 seconds).
-Test Suite 'ToolLoopTests' passed at 2026-11-13 00:50:20.631.
-	 Executed 26 tests, with 0 failures (0 unexpected) in 0.033 (0.034) seconds
-Test Suite 'ToolSetV3Tests' started at 2026-11-13 00:50:20.631.
+Test Suite 'ToolLoopTests' passed at 2026-12-05 16:27:53.991.
+	 Executed 26 tests, with 0 failures (0 unexpected) in 0.034 (0.035) seconds
+Test Suite 'ToolSetV3Tests' started at 2026-12-05 16:27:53.991.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testAddContactAndPaymentNeedATypedAddress]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testAddContactAndPaymentNeedATypedAddress]' passed (0.018 seconds).
+Test Case '-[HermitCoreTests.ToolSetV3Tests testAddContactAndPaymentNeedATypedAddress]' passed (0.025 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testAddContactFromAFileIsRefused]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testAddContactFromAFileIsRefused]' passed (0.019 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testAutomationAfterAToolResultIsRefused]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testAutomationAfterAToolResultIsRefused]' passed (0.018 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testAutomationOnlyFromTheUsersOwnMessage]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testAutomationOnlyFromTheUsersOwnMessage]' passed (0.016 seconds).
+Test Case '-[HermitCoreTests.ToolSetV3Tests testAutomationOnlyFromTheUsersOwnMessage]' passed (0.017 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testAutomationPromptOnlyHoldsTheUsersAddresses]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testAutomationPromptOnlyHoldsTheUsersAddresses]' passed (0.017 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testCardClaims]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testCardClaims]' passed (0.016 seconds).
+Test Case '-[HermitCoreTests.ToolSetV3Tests testCardClaims]' passed (0.017 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testCardClaimWithoutACardIsCorrected]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testCardClaimWithoutACardIsCorrected]' passed (0.020 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testCardToolSetsPrepared]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testCardToolSetsPrepared]' passed (0.018 seconds).
+Test Case '-[HermitCoreTests.ToolSetV3Tests testCardToolSetsPrepared]' passed (0.017 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testConfirmCardRoundTrips]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testConfirmCardRoundTrips]' passed (0.017 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testContactAddressNeedsGetAddress]' started.
@@ -559,36 +622,85 @@ Test Case '-[HermitCoreTests.ToolSetV3Tests testPayAContactByName]' passed (0.02
 Test Case '-[HermitCoreTests.ToolSetV3Tests testPlantedPayeeTextIsScrubbed]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testPlantedPayeeTextIsScrubbed]' passed (0.017 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testRouter]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testRouter]' passed (0.026 seconds).
+Test Case '-[HermitCoreTests.ToolSetV3Tests testRouter]' passed (0.025 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testRouterCaps]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testRouterCaps]' passed (0.023 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testRouterMatchesTheLab]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testRouterMatchesTheLab]' passed (0.032 seconds).
+Test Case '-[HermitCoreTests.ToolSetV3Tests testRouterMatchesTheLab]' passed (0.031 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testSellAndStopAreReviews]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testSellAndStopAreReviews]' passed (0.020 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testTinyNumbersAreWrittenOut]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testTinyNumbersAreWrittenOut]' passed (0.016 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testToolSetSwitch]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testToolSetSwitch]' passed (0.019 seconds).
+Test Case '-[HermitCoreTests.ToolSetV3Tests testToolSetSwitch]' passed (0.018 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV2ChatDoesNotRunV3Tools]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV2ChatDoesNotRunV3Tools]' passed (0.017 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV2PromptIsUntouched]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV2PromptIsUntouched]' passed (0.018 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV3ChatStartsWithCoreAndPicksItsPack]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testV3ChatStartsWithCoreAndPicksItsPack]' passed (0.019 seconds).
+Test Case '-[HermitCoreTests.ToolSetV3Tests testV3ChatStartsWithCoreAndPicksItsPack]' passed (0.018 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV3ConversationMatchesTraining]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV3ConversationMatchesTraining]' passed (0.017 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV3StepLines]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV3StepLines]' passed (0.016 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV3SystemPromptMatchesTheSpec]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testV3SystemPromptMatchesTheSpec]' passed (0.016 seconds).
+Test Case '-[HermitCoreTests.ToolSetV3Tests testV3SystemPromptMatchesTheSpec]' passed (0.017 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV3SystemTurnsMatchTraining]' started.
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV3SystemTurnsMatchTraining]' passed (0.019 seconds).
 Test Case '-[HermitCoreTests.ToolSetV3Tests testV3ToolLinesMatchTheRegistry]' started.
-Test Case '-[HermitCoreTests.ToolSetV3Tests testV3ToolLinesMatchTheRegistry]' passed (0.019 seconds).
-Test Suite 'ToolSetV3Tests' passed at 2026-11-13 00:50:21.206.
-	 Executed 31 tests, with 0 failures (0 unexpected) in 0.575 (0.576) seconds
-Test Suite 'HermitCoreTestsPackageTests.xctest' passed at 2026-11-13 00:50:21.206.
-	 Executed 260 tests, with 13 tests skipped and 0 failures (0 unexpected) in 5.336 (5.345) seconds
-Test Suite 'All tests' passed at 2026-11-13 00:50:21.206.
-	 Executed 260 tests, with 13 tests skipped and 0 failures (0 unexpected) in 5.336 (5.351) seconds
+Test Case '-[HermitCoreTests.ToolSetV3Tests testV3ToolLinesMatchTheRegistry]' passed (0.020 seconds).
+Test Suite 'ToolSetV3Tests' passed at 2026-12-05 16:27:54.571.
+	 Executed 31 tests, with 0 failures (0 unexpected) in 0.579 (0.579) seconds
+Test Suite 'ToolsV3Tests' started at 2026-12-05 16:27:54.571.
+Test Case '-[HermitUITests.ToolsV3Tests testActivity]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testActivity]' passed (0.001 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testAutomationPlan]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testAutomationPlan]' passed (0.002 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testBatchFamilyAndToken]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testBatchFamilyAndToken]' passed (0.001 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testBuyPicksTheVerifiedTokenOrAsks]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testBuyPicksTheVerifiedTokenOrAsks]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testCancelPlan]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testCancelPlan]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testCoinNames]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testCoinNames]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testContactLookup]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testContactLookup]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testContactPlan]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testContactPlan]' passed (0.002 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testEarnAndPerpRows]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testEarnAndPerpRows]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testOpenAppOpensOnlyTypedDomains]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testOpenAppOpensOnlyTypedDomains]' passed (0.026 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testOpenPage]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testOpenPage]' passed (0.001 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testOpenPageNeverShowsAKey]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testOpenPageNeverShowsAKey]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testOwnAddresses]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testOwnAddresses]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testParseWhen]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testParseWhen]' passed (0.005 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testPaymentPlan]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testPaymentPlan]' passed (0.002 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testPortfolio]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testPortfolio]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testSearchTokens]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testSearchTokens]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testSellingDollarsKeepsTheAssistantCap]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testSellingDollarsKeepsTheAssistantCap]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testSellPlan]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testSellPlan]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testSpotRows]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testSpotRows]' passed (0.001 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testStopsMustSitOnTheRightSide]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testStopsMustSitOnTheRightSide]' passed (0.000 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testToolboxRunsTheOfflineTools]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testToolboxRunsTheOfflineTools]' passed (0.004 seconds).
+Test Case '-[HermitUITests.ToolsV3Tests testTriggerPriceShownIsThePricePlaced]' started.
+Test Case '-[HermitUITests.ToolsV3Tests testTriggerPriceShownIsThePricePlaced]' passed (0.000 seconds).
+Test Suite 'ToolsV3Tests' passed at 2026-12-05 16:27:54.619.
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.047 (0.048) seconds
+Test Suite 'HermitKitPackageTests.xctest' passed at 2026-12-05 16:27:54.619.
+	 Executed 301 tests, with 11 tests skipped and 0 failures (0 unexpected) in 180.550 (180.562) seconds
+Test Suite 'All tests' passed at 2026-12-05 16:27:54.619.
+	 Executed 301 tests, with 11 tests skipped and 0 failures (0 unexpected) in 180.550 (180.572) seconds

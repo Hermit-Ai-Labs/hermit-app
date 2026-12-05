@@ -3,13 +3,13 @@ import HermitWallet
 import HermitCore
 
 /// How a coin on the Spot or Memes list can actually be bought from Hermit, with the wallet you have:
-///   intents  Hermit's own swap through NEAR Intents, paid in USDC from your wallet, delivered to your own address.
+///   swap     Hermit's own swap through Relay, paid in USDC from your wallet, delivered to your own address.
 ///   site     the app inside Hermit's browser (Jupiter, Uniswap, Hyperliquid) with the wallet connected; the same
 ///            review and approval as everything else.
 ///   none     not possible yet, and why (Hermit has no wallet for that coin's chain).
 enum TradeBuy {
     enum Route {
-        case intents(to: Chain, symbol: String)
+        case swap(to: Chain, symbol: String)
         /// Bought on Solana inside Hermit through Jupiter's API: only a token Jupiter marks verified, checked at tap time.
         case solana(String)
         case site(URL, dapp: String, label: String)
@@ -18,9 +18,9 @@ enum TradeBuy {
 
     static func route(for sym: String) -> Route {
         switch sym {
-        case "ETH": if let c = Chain.with(id: "base") { return .intents(to: c, symbol: "ETH") }
-        case "SOL": if let c = Chain.with(id: "solana") { return .intents(to: c, symbol: "SOL") }
-        case "BNB": if let c = Chain.with(id: "bnb") { return .intents(to: c, symbol: "BNB") }
+        case "ETH": if let c = Chain.with(id: "base") { return .swap(to: c, symbol: "ETH") }
+        case "SOL": if let c = Chain.with(id: "solana") { return .swap(to: c, symbol: "SOL") }
+        case "BNB": if let c = Chain.with(id: "bnb") { return .swap(to: c, symbol: "BNB") }
         case "HYPE": return .site(URL(string: "https://app.hyperliquid.xyz/trade/HYPE")!, dapp: "Hyperliquid", label: "Buy on Hyperliquid")
         case "BTC": return .site(URL(string: "https://app.hyperliquid.xyz/trade/UBTC")!, dapp: "Hyperliquid", label: "Buy on Hyperliquid")
         case "XRP": return .solana("XRP")
@@ -35,7 +35,7 @@ enum TradeBuy {
     /// Opens the right thing: the swap review for an Intents buy (USDC from wherever you hold it), or the app.
     @MainActor static func start(_ sym: String, usd: Double, model: AppModel) {
         switch route(for: sym) {
-        case .intents(let to, let symbol):
+        case .swap(let to, let symbol):
             let vm = WalletsViewModel.shared
             guard let w = vm.wallets.first else { model.fundGoal = .wallet; return }
             // Pay from the USDC you hold: the first cheap network that covers the amount, else the biggest holding.
@@ -312,9 +312,9 @@ struct TradeBuyButton: View {
     @Environment(AppModel.self) private var model
     var body: some View {
         switch TradeBuy.route(for: sym) {
-        case .intents(let to, _):
+        case .swap(let to, _):
             Button("Buy \(sym) with USDC") { TradeBuy.start(sym, usd: usd, model: model) }.buttonStyle(TradeSmallButton(kind: .primary))
-                .help("Through NEAR Intents, into your wallet on \(to.name)")
+                .help("Through Relay, into your wallet on \(to.name)")
         case .solana:
             Button("Buy \(sym) on Solana") { TradeBuy.start(sym, usd: usd, model: model) }.buttonStyle(TradeSmallButton(kind: .primary))
                 .help("Through Jupiter's API, signed here; only Jupiter-verified tokens")

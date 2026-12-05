@@ -10,7 +10,7 @@ extension Chain {
     /// The coin that pays for gas.
     var gasToken: String { nativeSymbol }
     var placeholder: String {
-        switch kind { case .solana: "Solana address"; case .near: "alice.near or 64-character account"; case .evm: "0x… address or ENS name" }
+        switch kind { case .solana: "Solana address"; case .evm: "0x… address or ENS name" }
     }
     /// Testnets always send; mainnets only when this build has mainnet sends switched on.
     var sendsEnabled: Bool { isTestnet || WalletService.mainnetSendsEnabled }
@@ -21,7 +21,6 @@ extension Chain {
         switch kind {
         case .evm: return EVMAddress(s) != nil || ENS.looksLikeName(s)
         case .solana: return SolanaPublicKey(s) != nil
-        case .near: return NearAccount.isValid(s.lowercased())
         }
     }
 
@@ -29,9 +28,8 @@ extension Chain {
     static func kind(of raw: String) -> ChainKind? {
         let s = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if EVMAddress(s) != nil { return .evm }
-        if s.hasPrefix("0x") { return nil }   // a half-typed EVM address is not a NEAR name
+        if s.hasPrefix("0x") { return nil }
         if SolanaPublicKey(s) != nil { return .solana }
-        if NearAccount.isImplicit(s.lowercased()) || (s.contains(".") && NearAccount.isValid(s) && !ENS.looksLikeName(s)) { return .near }
         return nil
     }
 
@@ -39,12 +37,12 @@ extension Chain {
 }
 
 extension ChainKind {
-    /// "EVM networks", "Solana", "NEAR": how address families are named on screen.
-    var familyName: String { switch self { case .evm: "EVM networks"; case .solana: "Solana"; case .near: "NEAR" } }
-    var shortName: String { switch self { case .evm: "EVM"; case .solana: "Solana"; case .near: "NEAR" } }
+    /// "EVM networks", "Solana": how address families are named on screen.
+    var familyName: String { switch self { case .evm: "EVM networks"; case .solana: "Solana" } }
+    var shortName: String { switch self { case .evm: "EVM"; case .solana: "Solana" } }
     /// "an EVM address", "a Solana address".
     var article: String { self == .evm ? "an" : "a" }
-    var familyLogo: String { switch self { case .evm: "ethereum"; case .solana: "solana"; case .near: "near" } }
+    var familyLogo: String { switch self { case .evm: "ethereum"; case .solana: "solana" } }
 }
 
 /// One wallet on this device: one recovery phrase, one EVM address for every EVM chain and one Solana address.
@@ -168,8 +166,6 @@ struct AddressText: View {
     static func looksLikeAddress(_ s: String) -> Bool {
         let t = s.trimmingCharacters(in: .whitespaces)
         if t.hasPrefix("0x"), t.count == 42, t.dropFirst(2).allSatisfy(\.isHexDigit) { return true }   // EVM
-        if t.count == 64, t.allSatisfy(\.isHexDigit) { return true }                                     // NEAR implicit
-        if t.hasSuffix(".near") || t.hasSuffix(".tg"), !t.contains(" "), t.count > 24 { return true }     // long named NEAR
         if (32...44).contains(t.count), !t.contains(" "), t.allSatisfy({ $0.isLetter || $0.isNumber }), !t.contains("0"), !t.contains("O"), !t.contains("I"), !t.contains("l") { return true } // Solana base58
         return false
     }

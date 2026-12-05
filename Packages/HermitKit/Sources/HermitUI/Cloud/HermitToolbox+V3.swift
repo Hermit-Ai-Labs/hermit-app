@@ -2,7 +2,7 @@ import Foundation
 import HermitCore
 import HermitWallet
 
-// The v3 tools (hermit-lab/train/spec/APP_TOOLS_v3.md), on the phone for the on-device model and for Private Cloud.
+// The v3 tools (hermit-lab/train/spec/APP_TOOLS_v3.md), on the phone for the on-device model.
 // This file: the dispatch, the read tools (addresses, token search, positions, portfolio, activity) and the two that
 // only show a button or open a page. Money tools are in HermitToolbox+V3Money.swift, confirm cards in
 // HermitToolbox+V3Cards.swift, and everything that only computes in ToolsV3.swift.
@@ -61,8 +61,7 @@ extension HermitToolbox {
         }
         if !contact.isEmpty { return json(ToolsV3.contactResult(contact, in: contacts(), only: only)) }
         guard let w = agentWallet else { throw ToolError("No wallet on \(Device.here) yet") }
-        var own: [(kind: ChainKind, address: String)] = [(kind: .evm, address: w.record.evmAddress), (kind: .solana, address: w.record.solanaAddress)]
-        if let near = w.record.nearAccount, !near.isEmpty { own.append((kind: .near, address: near)) }
+        let own: [(kind: ChainKind, address: String)] = [(kind: .evm, address: w.record.evmAddress), (kind: .solana, address: w.record.solanaAddress)]
         return json(ToolsV3.ownAddresses(own, wallet: w.name, only: only))
     }
 
@@ -152,13 +151,8 @@ extension HermitToolbox {
         }
         if kind == "all" || kind == "earn" {
             let (positions, failed) = await WalletsViewModel.shared.service.aavePositions(wallets: [w.record])
-            // Staked NEAR sits with the Aave rows: both are money put to work that the wallet's balances don't show.
-            let svc = WalletsViewModel.shared.service
-            let (staked, stakingFailed) = await svc.nearStakingPositions(wallets: [w.record])
-            let pools = staked.isEmpty ? [] : ((try? await svc.nearStakingNetwork())?.pools ?? [])
-            out["earn"] = ToolsV3.earnRows(positions) + stakingRows(staked, pools: pools)
+            out["earn"] = ToolsV3.earnRows(positions)
             for c in failed where !unreachable.contains(c.id) { unreachable.append(c.id) }
-            if stakingFailed, !unreachable.contains("near") { unreachable.append("near") }
         }
         if kind == "all" || kind == "perps" {
             // Hyperliquid: the account Trade uses, the same one the trade, close, stop and cancel tools act on.
@@ -200,15 +194,6 @@ extension HermitToolbox {
             if let v = Double(p.text), v > 0 { parts.append(ToolsV3.Part(place: "Aave", what: "\(p.token.symbol) on \(p.chain.name)", usd: v)) }
         }
         for c in aaveFailed where !unreachable.contains(c.id) { unreachable.append(c.id) }
-        // NEAR with validators (staked, unstaking and ready), at NEAR's price. No price: named, not counted.
-        let (staked, stakingFailed) = await vm.service.nearStakingPositions(wallets: [w.record])
-        for p in staked {
-            guard let amount = Double(NearStaking.near(p.total)), amount > 0 else { continue }
-            if let price = vm.price("NEAR"), price > 0 {
-                parts.append(ToolsV3.Part(place: "NEAR staking", what: "NEAR with \(NearStaking.poolName(p.pool))", usd: amount * price))
-            } else if !unpriced.contains("staked NEAR") { unpriced.append("staked NEAR") }
-        }
-        if stakingFailed, !unreachable.contains("near") { unreachable.append("near") }
         if let account = await perpAccount(for: w) {
             if account.accountValue > 0 { parts.append(ToolsV3.Part(place: "Hyperliquid", what: "Account value", usd: account.accountValue)) }
         } else {
